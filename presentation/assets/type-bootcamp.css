@@ -1,0 +1,41 @@
+/* Type option B, from the "Bootcamp · Engenharia Agêntica" landing page.
+   Display + body: DM Sans (opsz 9..40). Labels: DM Mono. Active only under body.type-b. */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@400;500&display=swap");
+
+body.type-b {
+  --display: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --body: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* display: uppercase, bold, tight tracking */
+.type-b .display, .type-b .h1, .type-b .h2, .type-b .ep-t, .type-b .quote,
+.type-b .band .nm .v, .type-b .act-row .tt, .type-b .ev .hd, .type-b .h3 {
+  text-transform: uppercase; font-weight: 700; letter-spacing: -.04em; font-optical-sizing: auto;
+}
+.type-b .act-row .tt small, .type-b .ev .hd i { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.type-b .ev .hd i { text-transform: uppercase; letter-spacing: .06em; font-weight: 500; }
+.type-b .display { line-height: .92; }
+.type-b .h1 { font-size: 76px; line-height: .95; }
+.type-b .h2 { font-size: 52px; line-height: .98; }
+.type-b .h3 { font-size: 26px; line-height: 1.05; }
+.type-b .ep-t { font-size: 36px; line-height: 1.0; }
+.type-b .quote { line-height: 1.02; }
+.type-b .act-row .tt { font-size: 22px; line-height: 1.05; }
+.type-b .band .nm .v { font-size: 25px; line-height: 1.0; }
+
+/* numerals: same family, heavier */
+.type-b .ep-n, .type-b .cstat .n, .type-b .stat .n, .type-b .big, .type-b .cal .e { font-weight: 700; letter-spacing: -.05em; }
+
+/* eyebrow: bracketed, wide-tracked mono */
+.type-b .eyebrow { letter-spacing: .24em; font-size: 14px; gap: 12px; }
+.type-b .eyebrow::before { content: "["; width: auto; height: auto; background: none; color: var(--faint); letter-spacing: 0; }
+.type-b .eyebrow::after { content: "]"; color: var(--faint); }
+.type-b.dark .eyebrow::before, .type-b .dark .eyebrow::before { background: none; }
+
+/* body copy: DM Sans reads lighter than Inter, nudge the weight */
+.type-b .lead { font-weight: 400; letter-spacing: -.005em; }
+.type-b .ep-punch p, .type-b .hab.new p { font-weight: 600; }
+.type-b .ep-top .eyebrow { letter-spacing: .12em; font-size: 13px; gap: 8px; }
+.type-b .hatch .row > .col > .eyebrow { letter-spacing: .16em; font-size: 13px; }

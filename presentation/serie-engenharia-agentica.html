@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Série · Primeiros Passos com Engenharia Agêntica · v3</title>
+<link rel="stylesheet" href="assets/langfuse.css">
+<link rel="stylesheet" href="assets/type-bootcamp.css">
+<style>
+  .topbar .brand .bm { width: 12px; height: 12px; background: var(--hl); border: 1.5px solid var(--ink); display: inline-block; }
+  .dark .topbar .brand .bm { border-color: var(--hl); }
+
+  /* the four layers */
+  .L-ce { --c: var(--blue); --t: #edf4ff; --tx: var(--blue-ink); }
+  .L-rt { --c: var(--green); --t: #e9f7ef; --tx: #136b45; }
+  .L-cp { --c: var(--coral); --t: #fff0f0; --tx: #c0292c; }
+  .L-fb { --c: var(--brown); --t: var(--brown-t); --tx: #6b4220; }
+  .L-all { --c: var(--ink); --t: var(--hl); --tx: var(--ink); }
+  .lt { display: inline-block; font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 9px; background: var(--c); color: #fff; white-space: nowrap; }
+  .lt.L-all { color: var(--hl); }
+  .dc { display: inline-block; font-family: var(--mono); font-size: 12.5px; padding: 2px 8px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); white-space: nowrap; }
+  .nv { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; background: var(--coral); color: #fff; white-space: nowrap; }
+  .aj { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; background: var(--amber); color: var(--ink); white-space: nowrap; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  /* episode card */
+  .ep { display: grid; grid-template-columns: 540px 1fr; gap: 44px; flex: 1; min-height: 0; }
+  .ep-l { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+  .ep-top { display: flex; align-items: flex-end; gap: 20px; }
+  .ep-n { font-family: var(--display); font-weight: 500; font-size: 104px; line-height: .82; letter-spacing: -.05em; color: var(--c, var(--ink)); }
+  .ep-t { font-family: var(--display); font-weight: 500; font-size: 42px; line-height: 1.08; letter-spacing: -.025em; }
+  .ep-hook { font-size: 20px; line-height: 1.45; font-style: italic; color: var(--ink-2); border-left: 3px solid var(--c, var(--ink)); padding: 2px 0 2px 18px; }
+  .ep-punch { background: var(--hl); border: 1.5px solid var(--ink); padding: 11px 16px 13px; display: flex; flex-direction: column; gap: 4px; }
+  .ep-punch .k, .ep-r .sec .k { font-family: var(--mono); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; }
+  .ep-punch p { font-size: 20px; font-weight: 500; line-height: 1.32; }
+  .ep-ponte { display: flex; gap: 14px; align-items: center; background: var(--ink); color: #e6e6e0; padding: 11px 14px; font-size: 16.5px; line-height: 1.38; }
+  .ep-ponte .pt { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; background: var(--hl); color: var(--ink); padding: 4px 9px; flex: none; }
+  .ep-r { display: flex; flex-direction: column; min-height: 0; }
+  .ep-r .dh b { color: var(--ink); background: var(--hl); padding: 1px 6px; font-weight: 600; }
+  .ep-r .sec { grid-template-columns: 124px 1fr; padding: 15px 20px; }
+  .ep-r .sec p, .ep-r .sec li { font-size: 18px; line-height: 1.45; color: var(--ink-2); }
+  .ep-r .sec p b { color: var(--ink); }
+  .ep-r .sec .k { padding-top: 3px; }
+  .cmd { display: block; font-family: var(--mono); font-size: 14px; background: var(--ink); color: #e6e6e0; padding: 8px 12px; margin-top: 7px; white-space: pre; line-height: 1.5; }
+  .cmd .c { color: #8f8f88; } .cmd .h { color: var(--hl); }
+  .src { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .chk { font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .08em; background: var(--amber); color: var(--ink); padding: 1px 6px; }
+
+  /* act divider */
+  .act-row { display: grid; grid-template-columns: 74px 1fr auto; gap: 16px; align-items: center; padding: 15px 0; border-bottom: 1px solid #45433e; }
+  .act-row .n { font-family: var(--mono); font-size: 15px; color: var(--hl); }
+  .act-row .tt { font-family: var(--display); font-size: 25px; font-weight: 500; letter-spacing: -.015em; line-height: 1.15; color: var(--paper); }
+  .act-row .tt small { display: block; font-family: var(--body); font-size: 15px; color: #a8a8a0; font-weight: 400; margin-top: 3px; letter-spacing: 0; }
+
+  /* compact tables */
+  table.t.sm { font-size: 16.5px; }
+  table.t.sm th { font-size: 12px; padding: 9px 12px; }
+  table.t.sm td { padding: 9px 12px; line-height: 1.32; }
+  table.t.xs { font-size: 15px; }
+  table.t.xs th { font-size: 11.5px; padding: 7px 10px; }
+  table.t.xs td { padding: 7px 10px; line-height: 1.3; }
+  table.t td.num-c { font-family: var(--mono); font-size: 14px; white-space: nowrap; }
+  table.t tr.me td { background: rgba(255, 93, 95, .09); }
+  .ep-chip { display: inline-block; font-family: var(--mono); font-size: 13px; padding: 2px 7px; margin: 2px 3px 2px 0; background: var(--t); border: 1.5px solid var(--c); color: var(--tx); }
+
+  /* cover stats */
+  .cstat { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .cstat > div { padding: 22px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cstat > div:nth-child(3n) { border-right: 0; } .cstat > div:nth-last-child(-n+3) { border-bottom: 0; }
+  .cstat .n { font-family: var(--display); font-weight: 500; font-size: 68px; letter-spacing: -.04em; line-height: 1; }
+  .cstat .l { font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+
+  /* columns of evidence */
+  .ev { border: 1.5px solid var(--c); background: var(--t); padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .ev .hd { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: 22px; }
+  .ev .hd i { font-style: normal; font-family: var(--mono); font-size: 12.5px; font-weight: 500; background: var(--c); color: #fff; padding: 2px 8px; letter-spacing: .06em; text-transform: uppercase; }
+  .ev .li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; font-size: 17px; line-height: 1.35; padding: 6px 0; border-top: 1px dashed var(--c); align-items: baseline; }
+  .ev .li b { font-family: var(--mono); font-size: 15px; color: var(--tx); text-align: right; }
+  .ev.L-all .hd i { color: var(--hl); }
+
+  /* layer bands */
+  .band { display: grid; grid-template-columns: 290px 1fr 220px; gap: 22px; align-items: center; border: 2px solid var(--c); background: var(--t); padding: 14px 20px; }
+  .band .nm { display: flex; flex-direction: column; gap: 4px; }
+  .band .nm .x { font-family: var(--mono); font-size: 12.5px; color: var(--tx); letter-spacing: .08em; text-transform: uppercase; }
+  .band .nm .v { font-family: var(--display); font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
+  .band .q { font-size: 18px; line-height: 1.38; color: var(--ink-2); }
+  .band .q b { color: var(--ink); }
+  .band .eps { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+  .band .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .band .chips span { font-family: var(--mono); font-size: 12.5px; padding: 2px 8px; background: #fff; border: 1.5px dashed var(--c); }
+
+  /* calendar */
+  .cal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .cal > div { border: 1.5px solid var(--c, var(--line)); background: var(--t, var(--paper)); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-height: 112px; }
+  .cal .dt { font-family: var(--mono); font-size: 12.5px; color: var(--tx, var(--muted)); letter-spacing: .04em; }
+  .cal .e { font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+  .cal .tt { font-size: 14.5px; line-height: 1.3; color: var(--ink-2); }
+  .cal .off { --c: var(--line); --t: transparent; border-style: dashed; }
+  .cal.dense { gap: 10px; } .cal.dense > div { min-height: 92px; padding: 8px 12px; } .cal.dense .e { font-size: 23px; }
+  .cal .bn { --c: var(--ink); --t: #fff; --tx: var(--ink); border-style: dashed; }
+  .cal .hot { box-shadow: 0 8px 20px rgba(34, 34, 32, .14); border-width: 2px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .note-bar { display: flex; align-items: center; gap: 18px; background: var(--ink); color: #e6e6e0; padding: 13px 20px; font-size: 20px; line-height: 1.35; }
+  .note-bar .tg { font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; background: var(--hl); color: var(--ink); padding: 5px 12px; flex: none; }
+  .note-bar b { color: var(--hl); font-weight: 600; }
+</style>
+</head>
+<body class="type-b" data-deck="Primeiros Passos com Engenharia Agêntica · v3.1" data-part="Série YouTube" data-brand="Luan Moreno · Engenharia Agêntica" data-footer="Bíblia de produção v3.1 · 2026-10-21">
+<main class="deck">
+
+<!-- 1 · cover -->
+<section class="slide hatch" data-title="Capa">
+  <div class="row" style="flex:1; align-items:center; gap:56px">
+    <div class="col" style="flex:1.05">
+      <div class="eyebrow rise">A Série da Fábrica · bíblia de produção v3.1 · out/2026</div>
+      <h1 class="h1 rise" style="--d:1; font-size:84px">Primeiros Passos com <span class="sweep" style="--d:2">Engenharia Agêntica</span>.</h1>
+      <p class="lead rise" style="--d:3; font-size:25px">A primeira série em português que ensina engenharia agêntica num repo real. A v3 junta a bíblia v2, os dados do canal e as quatro camadas: <b style="color:var(--ink)">Context Engine, Agent Runtime, Control Plane e Agentic Software Fabric</b>.</p>
+      <div class="tags rise" style="--d:4"><span class="lt L-ce">Context Engine</span><span class="lt L-rt">Agent Runtime</span><span class="lt L-cp">Control Plane</span><span class="lt L-fb">Software Fabric</span></div>
+    </div>
+    <div class="frame rise" style="--d:3; flex:.95">
+      <div class="cstat">
+        <div><div class="n">17</div><div class="l">episódios<br>+ trailer + 3 bônus</div></div>
+        <div><div class="n">4</div><div class="l">atos<br>narrativos</div></div>
+        <div><div class="n">4</div><div class="l">camadas<br>da arquitetura</div></div>
+        <div><div class="n">6</div><div class="l">disciplinas<br>nomeadas</div></div>
+        <div><div class="n">14</div><div class="l">defeitos<br>injetáveis no repo</div></div>
+        <div style="background:var(--hl)"><div class="n">1</div><div class="l" style="color:var(--ink)">tese: o harness<br>é o moat</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · verdict v3 -->
+<section class="slide" data-title="O que muda na v3">
+  <div class="eyebrow rise">O veredito da v3 · o que fica, o que muda, o que entra</div>
+  <h2 class="h2 rise mt16" style="--d:1">A espinha da v2 fica. Entram <mark>4 episódios e 3 bônus</mark>.</h2>
+  <table class="t xs mt24 rise" style="--d:2">
+    <tr><th style="width:290px">Dimensão</th><th style="width:130px">Status</th><th>O que fazer e por quê</th></tr>
+    <tr><td>Arco 4 atos + corrente de binge</td><td><span class="pill ok">manter</span></td><td>Os loops abertos entre episódios são o maior ativo de retenção. Ganham 4 elos novos.</td></tr>
+    <tr><td>Repo com 14 defeitos + cicatrizes</td><td><span class="pill ok">manter</span></td><td>Ninguém no Brasil tem isso. É o diferencial e a ponte com a sua audiência de dados (Postgres, dbt).</td></tr>
+    <tr><td>EP 06 · Agent Runtime</td><td><span class="nv">novo</span></td><td>A v2 renomeou "runtime" para "loop" e o tema sumiu. Em PT-BR não existe nenhum vídeo sobre agent runtime.</td></tr>
+    <tr><td>EP 09 · Control Plane com Langfuse</td><td><span class="nv">novo</span></td><td>A v2 não tem observabilidade nem custo. O seu vídeo de Langfuse (2,4 mil views) está entre os melhores do canal.</td></tr>
+    <tr><td>EP 15 · Fleet + Software Fabric</td><td><span class="aj">ajustar</span></td><td>A frota precisa de um tecido: registro, identidade por agente, gateways. "Agentic software fabric" teve zero resultados exatos na web.</td></tr>
+    <tr><td>EP 13 · SDD vs AI-Native Lifecycle</td><td><span class="nv">novo</span></td><td>Continuação do EP 02: a spec é só a primeira volta. Une specs (02), traces (09) e lições (12) num ciclo. "spec driven development" tem busca forte.</td></tr>
+    <tr><td>EP 16 · AI-Native Engineer</td><td><span class="nv">novo</span></td><td>O fechamento de carreira antes do finale. Formato "O que é X", o que já funciona no canal (AI Data Engineer: 4,2 mil). Busca: "engenheiro de IA".</td></tr>
+    <tr><td>3 bônus fora do arco</td><td><span class="nv">novo</span></td><td>Dados + IA, Claude Code vs Codex vs Cursor e prompt injection. Ímãs de busca que puxam para a playlist sem quebrar a quinta.</td></tr>
+    <tr><td>Títulos</td><td><span class="aj">ajustar</span></td><td>O canal não tem tráfego de sugestão (mediana de ~290 views). Todo título leva uma palavra de busca no subtítulo.</td></tr>
+    <tr><td>Mapa 6 disciplinas × 4 camadas</td><td><span class="nv">novo</span></td><td>As disciplinas dizem o que você aprende a fazer. As camadas dizem do que o sistema é feito. Um slide une as duas.</td></tr>
+    <tr><td>Canal e calendário</td><td><span class="nv">novo</span></td><td>Reset do canal na semana 0, estreia dupla, recesso de fim de ano e buffer para as palestras de nov–dez.</td></tr>
+    <tr><td>Fontes da seção 14</td><td><span class="aj">checar</span></td><td>Sete afirmações precisam de confirmação antes de ir para a tela (último slide).</td></tr>
+  </table>
+</section>
+
+<!-- 3 · channel today -->
+<section class="slide" data-title="O canal hoje">
+  <div class="eyebrow rise">Ponto de partida · dados públicos do canal · yt-dlp · 2026-10-21</div>
+  <h2 class="h2 rise mt16" style="--d:1">64,6 mil inscritos. <mark>~290 views</mark> por vídeo.</h2>
+  <div class="statsbar mt24 rise" style="--d:2"><div><b>496</b> vídeos longos</div><div><b>561</b> Shorts</div><div><b>131</b> lives</div><div>último longo <b>13/ago</b></div><div><b>69 dias</b> sem vídeo longo</div></div>
+  <table class="t sm mt24 rise" style="--d:3">
+    <tr><th>Canal</th><th>Inscritos</th><th>Mediana de views · 15 últimos longos</th><th>Views ÷ inscritos</th><th>Longos em ~90 dias</th></tr>
+    <tr class="me"><td>Luan Moreno</td><td class="num-c">64,6 mil</td><td class="num-c">~290</td><td class="num-c">0,45%</td><td class="num-c">3</td></tr>
+    <tr><td>Ronnald Hawk · engenharia de IA</td><td class="num-c">23,2 mil</td><td class="num-c">9,8 mil</td><td class="num-c">42%</td><td class="num-c">9</td></tr>
+    <tr><td>IndyDevDan (EUA)</td><td class="num-c">152 mil</td><td class="num-c">48 mil</td><td class="num-c">32%</td><td class="num-c">13</td></tr>
+    <tr><td>Fernanda Kipper</td><td class="num-c">213 mil</td><td class="num-c">43 mil</td><td class="num-c">20%</td><td class="num-c">15</td></tr>
+    <tr><td>Sandeco</td><td class="num-c">85 mil</td><td class="num-c">9,6 mil</td><td class="num-c">11%</td><td class="num-c">28</td></tr>
+    <tr><td>Código Fonte TV</td><td class="num-c">777 mil</td><td class="num-c">58 mil</td><td class="num-c">7,5%</td><td class="num-c">17</td></tr>
+    <tr><td>Téo Me Why</td><td class="num-c">59,8 mil</td><td class="num-c">3,6 mil</td><td class="num-c">6%</td><td class="num-c">11</td></tr>
+  </table>
+  <p class="small mt16 rise" style="--d:4">O problema não é alcance. A base inscrita é de engenharia de dados e o feed virou carreira e vendas; essa base parou de assistir. Sem dados do YouTube Studio (CTR, retenção, anúncios).</p>
+</section>
+
+<!-- 4 · what the channel already proved -->
+<section class="slide" data-title="O que o canal já provou">
+  <div class="eyebrow rise">O que o canal já provou · views reais</div>
+  <h2 class="h2 rise mt16" style="--d:1">Ferramenta com nome funciona. <mark>Carreira genérica, não.</mark></h2>
+  <div class="two mt32" style="flex:1">
+    <div class="ev L-rt rise" style="--d:2">
+      <div class="hd"><i>funciona</i>Termo concreto + prova</div>
+      <div class="li"><b>127 mil</b><span>PySpark &amp; SQL: introdução à DataFrame API</span></div>
+      <div class="li"><b>59 mil</b><span>Bytes de Dados · Partições no Kafka</span></div>
+      <div class="li"><b>18 mil</b><span>O que é Apache Spark?</span></div>
+      <div class="li"><b>5,9 mil</b><span>Live · 16 agentes de IA construindo seu pipeline (361 likes, 6%)</span></div>
+      <div class="li"><b>4,2 mil</b><span>O que é AI Data Engineer (melhor longo recente)</span></div>
+      <div class="li"><b>2,4 mil</b><span>Langfuse: tokens, custo e rastreabilidade do seu agente</span></div>
+    </div>
+    <div class="ev L-cp rise" style="--d:3">
+      <div class="hd"><i>não funciona</i>Conselho genérico e vendas</div>
+      <div class="li"><b>34–370</b><span>20 vídeos de carreira publicados em 2 semanas (jan–fev/2026)</span></div>
+      <div class="li"><b>108</b><span>Descubra a metodologia G.E.A.R.</span></div>
+      <div class="li"><b>54</b><span>Inglês para Dados: pequenos detalhes</span></div>
+      <div class="li"><b>~200</b><span>Mediana dos Shorts; 14 publicados em 4 dias de abril</span></div>
+      <div class="li"><b>15,8 mil</b><span>"Iniciantes podem programar com IA?": 74 likes, 0 comentários. Parece view paga (inferência)</span></div>
+      <div class="li"><b>116</b><span>BriefSpec · vídeo de venda no feed principal</span></div>
+    </div>
+  </div>
+  <div class="note-bar mt24 rise" style="--d:4"><span class="tg">Regra</span><span>"O que é X" + nome de ferramenta + prova num sistema real. <b>É exatamente o formato da série.</b></span></div>
+</section>
+
+<!-- 5 · the lane -->
+<section class="slide gridbg" data-title="A lane de busca">
+  <div class="eyebrow rise">A lane · busca no YouTube em PT-BR · autocomplete + top 15</div>
+  <h2 class="h2 rise mt16" style="--d:1">"Engenharia agêntica" <mark>não tem dono</mark>. Ainda.</h2>
+  <div class="grid3 mt32" style="flex:1">
+    <div class="ev L-all rise" style="--d:2">
+      <div class="hd"><i>ocupar</i>Sem dono em PT-BR</div>
+      <div class="li"><b>1,2 mil</b><span>maior vídeo PT sobre "engenharia agêntica" (é o seu podcast)</span></div>
+      <div class="li"><b>0</b><span>vídeos PT sobre "agent runtime"</span></div>
+      <div class="li"><b>0</b><span>vídeos PT sobre "control plane" de agentes</span></div>
+      <div class="li"><b>0</b><span>resultados exatos para "agentic software fabric" na web</span></div>
+      <div class="li"><b>vazio</b><span>"loop engineering" em PT</span></div>
+    </div>
+    <div class="ev L-ce rise" style="--d:3">
+      <div class="hd"><i>ganhar</i>Demanda real, PT fraco</div>
+      <div class="li"><b>33 mil</b><span>engenharia de contexto · líder PT, de jul/2025</span></div>
+      <div class="li"><b>5,6 mil</b><span>langfuse · "langfuse tutorial", "llm as a judge"</span></div>
+      <div class="li"><b>13 mil</b><span>multiagentes · "como criar multiagentes"</span></div>
+      <div class="li"><b>70 mil</b><span>o que é MCP · líderes PT de 2025, desatualizados</span></div>
+      <div class="li"><b>35 mil</b><span>orquestração de agentes</span></div>
+    </div>
+    <div class="ev L-cp rise" style="--d:4">
+      <div class="hd"><i>isca</i>Saturado: só no título</div>
+      <div class="li"><b>674 mil</b><span>claude code tutorial</span></div>
+      <div class="li"><b>187 mil</b><span>vibe coding</span></div>
+      <div class="li"><b>303 mil</b><span>como criar agente de IA</span></div>
+      <div class="li"><b>203 mil</b><span>IA vai substituir programador</span></div>
+      <div class="li"><b>163 mil</b><span>n8n agente WhatsApp</span></div>
+    </div>
+  </div>
+  <div class="note-bar mt24 rise" style="--d:5"><span class="tg">Fórmula</span><span>Termo próprio no título <b>+</b> palavra de busca no subtítulo. Ex.: "Agent Runtime: onde seu agente realmente roda".</span></div>
+</section>
+
+<!-- 6 · thesis -->
+<section class="slide hatch" data-title="A tese">
+  <div class="col vc" style="gap:32px; max-width:1200px">
+    <div class="eyebrow rise">A tese · abre no EP 01, fecha no EP 17</div>
+    <p class="quote rise" style="--d:1; font-size:88px">O modelo não é o moat.<br><mark>O harness é.</mark></p>
+    <p class="lead rise" style="--d:2">O modelo você troca amanhã. As quatro camadas em volta dele (o que o agente sabe, onde ele roda, quem autoriza e como a frota se conecta) ninguém copia.</p>
+    <div class="row rise" style="--d:3; gap:12px; flex-wrap:wrap">
+      <span class="chip"><span data-i="presentation"></span>YouTube atrai com teoria</span>
+      <span class="chip"><span data-i="database"></span>o repo prova com defeitos reais</span>
+      <span class="chip on"><span data-i="repeat"></span>a corrente de loops abertos prende</span>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · four layers -->
+<section class="slide" data-title="As 4 camadas">
+  <div class="eyebrow rise">Os pilares · do que um sistema agêntico é feito</div>
+  <h2 class="h2 rise mt16" style="--d:1">Quatro camadas. <mark>Cada uma tem episódio.</mark></h2>
+  <div class="col mt24" style="gap:12px">
+    <div class="band L-fb rise" style="--d:2">
+      <div class="nm"><span class="x">04 · conecta</span><span class="v">Agentic Software Fabric</span></div>
+      <div class="q"><b>Como dezenas de agentes, tools e modelos se conectam na empresa.</b>
+        <div class="chips"><span>registro de agentes</span><span>gateway MCP / A2A</span><span>identidade por agente</span><span>frota</span></div></div>
+      <div class="eps"><span class="ep-chip">10</span><span class="ep-chip">14</span><span class="ep-chip">15</span></div>
+    </div>
+    <div class="band L-cp rise" style="--d:3">
+      <div class="nm"><span class="x">03 · governa</span><span class="v">Control Plane</span></div>
+      <div class="q"><b>Quem autoriza o que o agente faz, quem vê o que aconteceu e quanto custou.</b>
+        <div class="chips"><span>gates</span><span>permissões · hooks</span><span>traces</span><span>evals</span><span>custo · budget</span></div></div>
+      <div class="eps"><span class="ep-chip">03</span><span class="ep-chip">08</span><span class="ep-chip">09</span><span class="ep-chip">12</span><span class="ep-chip">13</span></div>
+    </div>
+    <div class="band L-rt rise" style="--d:4">
+      <div class="nm"><span class="x">02 · executa</span><span class="v">Agent Runtime</span></div>
+      <div class="q"><b>Onde e como o loop roda: isolamento, estado, duração e retomada.</b>
+        <div class="chips"><span>agent loop</span><span>Agent SDK</span><span>sandbox · microVM</span><span>execução durável</span></div></div>
+      <div class="eps"><span class="ep-chip">04</span><span class="ep-chip">05</span><span class="ep-chip">06</span><span class="ep-chip">14</span></div>
+    </div>
+    <div class="band L-ce rise" style="--d:5">
+      <div class="nm"><span class="x">01 · sabe</span><span class="v">Context Engine</span></div>
+      <div class="q"><b>A informação certa na janela, na hora certa.</b>
+        <div class="chips"><span>specs</span><span>MCP</span><span>skills</span><span>memória</span><span>AGENTS.md</span></div></div>
+      <div class="eps"><span class="ep-chip">02</span><span class="ep-chip">07</span><span class="ep-chip">11</span><span class="ep-chip">13</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · disciplines x layers -->
+<section class="slide" data-title="Disciplinas × camadas">
+  <div class="eyebrow rise">O mapa · reconcilia a v2 com os pilares</div>
+  <h2 class="h2 rise mt16" style="--d:1">6 disciplinas para <mark>construir</mark>. 4 camadas para <mark>operar</mark>.</h2>
+  <table class="t sm mt24 rise" style="--d:2">
+    <tr><th style="width:200px">Disciplina</th><th>O que é</th><th class="L-ce" style="width:170px">Context Engine</th><th style="width:170px">Agent Runtime</th><th style="width:170px">Control Plane</th><th style="width:150px">Fabric</th></tr>
+    <tr><td>Model</td><td>o miolo; você troca amanhã</td><td></td><td class="L-rt"><span class="ep-chip">04</span></td><td></td><td></td></tr>
+    <tr><td>Prompt</td><td>a frase certa; necessário e insuficiente</td><td class="L-ce"><span class="ep-chip">01</span><span class="ep-chip">02</span></td><td></td><td></td><td></td></tr>
+    <tr><td>Context</td><td>a informação certa na janela</td><td class="L-ce"><span class="ep-chip">02</span><span class="ep-chip">07</span><span class="ep-chip">11</span><span class="ep-chip">13</span></td><td></td><td></td><td></td></tr>
+    <tr><td>Harness</td><td>o sistema em volta do modelo</td><td class="L-ce"><span class="ep-chip">07</span><span class="ep-chip">11</span></td><td class="L-rt"><span class="ep-chip">04</span><span class="ep-chip">06</span></td><td class="L-cp"><span class="ep-chip">08</span></td><td class="L-fb"><span class="ep-chip">10</span></td></tr>
+    <tr><td>Loop</td><td>o motor que repete · 4 loops</td><td></td><td class="L-rt"><span class="ep-chip">05</span><span class="ep-chip">06</span><span class="ep-chip">14</span></td><td class="L-cp"><span class="ep-chip">08</span><span class="ep-chip">12</span><span class="ep-chip">13</span></td><td></td></tr>
+    <tr><td>Eval</td><td>o gate que sabe dizer não</td><td></td><td></td><td class="L-cp"><span class="ep-chip">03</span><span class="ep-chip">08</span><span class="ep-chip">09</span><span class="ep-chip">12</span><span class="ep-chip">13</span></td><td class="L-fb"><span class="ep-chip">15</span></td></tr>
+    <tr><td>Fleet</td><td>muitos loops, um rigor</td><td></td><td></td><td></td><td class="L-fb"><span class="ep-chip">10</span><span class="ep-chip">14</span><span class="ep-chip">15</span></td></tr>
+  </table>
+  <div class="note-bar mt-auto rise" style="--d:3"><span class="tg">Na tela · EP 04</span><span>"No EP 01 você viu 6 anéis: o mapa da <b>disciplina</b>. As 4 camadas são o mapa do <b>sistema</b>. Cada anel do agente mora numa camada." EPs 01, 16 e 17 cobrem todas.</span></div>
+</section>
+
+<!-- 9 · narrative arc -->
+<section class="slide gridbg" data-title="O arco narrativo">
+  <div class="eyebrow rise">O arco · 4 atos · 17 episódios</div>
+  <h2 class="h2 rise mt16" style="--d:1">Cada episódio <mark>aquece o próximo</mark>.</h2>
+  <div class="steps mt32 rise" style="--d:2; flex:1">
+    <div><span class="num">Ato I · EPs 01–03</span><span class="h3">O Despertar</span><p class="small">"você não sabe o que é, e o risco é real"</p>
+      <div class="tags mt8"><span class="lt L-all">mapa</span><span class="lt L-ce">context</span><span class="lt L-cp">control</span></div>
+      <p class="body mt-auto" style="font-size:18px">curioso → <b>assustado</b> (fail silent)</p></div>
+    <div><span class="num">Ato II · EPs 04–08</span><span class="h3">O Agente por Dentro</span><p class="small">"anéis, loop, runtime, contexto e o gate"</p>
+      <div class="tags mt8"><span class="lt L-rt">runtime</span><span class="lt L-ce">context</span><span class="lt L-cp">control</span></div>
+      <p class="body mt-auto" style="font-size:18px">entende a anatomia → <b>sabe construir</b></p></div>
+    <div><span class="num">Ato III · EPs 09–13</span><span class="h3">A Operação</span><p class="small">"observar, dividir, regrar, aprender, fechar o ciclo"</p>
+      <div class="tags mt8"><span class="lt L-cp">control</span><span class="lt L-fb">fabric</span><span class="lt L-ce">context</span></div>
+      <p class="body mt-auto" style="font-size:18px">sabe medir → <b>sabe escalar</b></p></div>
+    <div class="on"><span class="num">Ato IV · EPs 14–17</span><span class="h3">A Autonomia</span><p class="small">"loops sozinhos, a frota, o seu papel e o moat"</p>
+      <div class="tags mt8"><span class="lt L-rt">runtime</span><span class="lt L-fb">fabric</span><span class="lt L-all">tese</span></div>
+      <p class="body mt-auto" style="font-size:18px">sabe governar → <b>começa segunda-feira</b></p></div>
+  </div>
+</section>
+
+<!-- 10 · binge chain -->
+<section class="slide" data-title="A corrente de binge">
+  <div class="eyebrow rise">A corrente · loops abertos entre episódios</div>
+  <h2 class="h2 rise mt16" style="--d:1">Abre num episódio. <mark>Fecha em outro.</mark></h2>
+  <table class="t xs mt24 rise" style="--d:2">
+    <tr><th style="width:120px">Abre em</th><th>O gancho</th><th style="width:150px">Fecha em</th><th style="width:90px"></th></tr>
+    <tr><td>EP 01</td><td>"existe um bug que máquina pega e humano não"</td><td>EP 03</td><td></td></tr>
+    <tr><td>EP 01</td><td>"uma spec é um TESTE que ainda não rodou: como valida de verdade?"</td><td>EP 02</td><td></td></tr>
+    <tr><td>EP 03</td><td>"a resposta é uma anatomia de anéis"</td><td>EP 04</td><td></td></tr>
+    <tr><td>EP 05</td><td>"você conheceu 1 dos 4 loops; os outros 3 têm episódio"</td><td>EPs 08 · 12 · 14</td><td></td></tr>
+    <tr class="on"><td>EP 05</td><td>"o loop roda. Mas roda ONDE? E se cair no minuto 40?"</td><td>EP 06</td><td><span class="nv">v3</span></td></tr>
+    <tr class="on"><td>EP 06</td><td>"o runtime dá o corpo; falta a memória e as mãos"</td><td>EP 07</td><td><span class="nv">v3</span></td></tr>
+    <tr class="on"><td>EP 08</td><td>"o gate diz NÃO. Mas quem vê o que aconteceu e quanto custou?"</td><td>EP 09</td><td><span class="nv">v3</span></td></tr>
+    <tr class="on"><td>EP 09</td><td>"um agente observado. E quando forem dez?"</td><td>EP 10</td><td><span class="nv">v3</span></td></tr>
+    <tr class="on"><td>EP 12</td><td>"o erro virou skill. E a spec? Ainda é a mesma de 3 meses atrás."</td><td>EP 13</td><td><span class="nv">v3.1</span></td></tr>
+    <tr><td>EP 13</td><td>"o ciclo fecha sozinho. Dá pra deixar ele rodando a noite toda?"</td><td>EPs 14–15</td><td></td></tr>
+    <tr class="on"><td>EP 15</td><td>"se a fábrica roda sozinha de madrugada, qual é o SEU trabalho?"</td><td>EP 16</td><td><span class="nv">v3.1</span></td></tr>
+    <tr><td>EP 16</td><td>"ok, mas como EU começo, segunda-feira?"</td><td>EP 17</td><td></td></tr>
+  </table>
+</section>
+
+<!-- 11 · titles 00-08 -->
+<section class="slide" data-title="Títulos 00–08">
+  <div class="eyebrow rise">Títulos finais · 1 de 2 · A/B só na thumbnail</div>
+  <h2 class="h2 rise mt16" style="--d:1">Curiosidade no título. <mark>Busca no subtítulo.</mark></h2>
+  <table class="t xs mt24 rise" style="--d:2">
+    <tr><th style="width:50px">EP</th><th>Título final</th><th style="width:220px">Thumbnail</th><th style="width:150px">Camada</th><th style="width:250px">Palavra de busca</th></tr>
+    <tr><td>00</td><td>Trailer: A Série de Engenharia Agêntica</td><td class="num-c">A SÉRIE COMEÇOU</td><td><span class="lt L-all">mapa</span></td><td>engenharia agêntica</td></tr>
+    <tr><td>01</td><td>O Que É Engenharia Agêntica? (99% explica errado)</td><td class="num-c">VOCÊ TÁ NO DEGRAU 1</td><td><span class="lt L-all">mapa</span></td><td>o que é engenharia agêntica</td></tr>
+    <tr><td>02</td><td>Pare de Escrever Código. Escreva Specs. (Spec-Driven Development com Claude Code) <span class="aj">v3</span></td><td class="num-c">SPEC &gt; CÓDIGO</td><td><span class="lt L-ce">context</span></td><td>spec driven development claude code</td></tr>
+    <tr><td>03</td><td>O Bug que Nenhum Humano Pegaria (e o Agente Pegou) <span class="aj">v3</span></td><td class="num-c">FALHA EM SILÊNCIO</td><td><span class="lt L-cp">control</span></td><td>agente de IA · claude code</td></tr>
+    <tr><td>04</td><td>A Anatomia de um Agente de Verdade: os 4 Anéis por Trás do Claude Code <span class="aj">v3</span></td><td class="num-c">OS 4 ANÉIS</td><td><span class="lt L-rt">runtime</span></td><td>como funciona um agente de IA</td></tr>
+    <tr><td>05</td><td>Loop Engineering: Como um Agente PENSA (os 4 Loops)</td><td class="num-c">4 LOOPS, 1 AGENTE</td><td><span class="lt L-rt">runtime</span></td><td>loop engineering</td></tr>
+    <tr class="on"><td>06</td><td>Agent Runtime: Onde Seu Agente Realmente Roda <span class="nv">novo</span></td><td class="num-c">ONDE ELE RODA?</td><td><span class="lt L-rt">runtime</span></td><td>ai agent runtime · agentcore</td></tr>
+    <tr><td>07</td><td>Context Engine: MCP, Skills e Memória, o Anel que Todo Mundo Configura Errado <span class="aj">v3</span></td><td class="num-c">CONFIGURADO ERRADO</td><td><span class="lt L-ce">context</span></td><td>o que é mcp server · skills claude code</td></tr>
+    <tr><td>08</td><td>Como NÃO Deixar a IA Derrubar sua Produção (o Verification Loop)</td><td class="num-c">DROP TABLE ⚠</td><td><span class="lt L-cp">control</span></td><td>agente de IA produção</td></tr>
+  </table>
+</section>
+
+<!-- 12 · titles 09-17 -->
+<section class="slide" data-title="Títulos 09–17">
+  <div class="eyebrow rise">Títulos finais · 2 de 2</div>
+  <h2 class="h2 rise mt16" style="--d:1">Do control plane <mark>ao moat</mark>.</h2>
+  <table class="t xs mt24 rise" style="--d:2">
+    <tr><th style="width:50px">EP</th><th>Título final</th><th style="width:220px">Thumbnail</th><th style="width:150px">Camada</th><th style="width:250px">Palavra de busca</th></tr>
+    <tr class="on"><td>09</td><td>Control Plane: Quanto Seu Agente Gastou Ontem? (Langfuse, Evals e Custo) <span class="nv">novo</span></td><td class="num-c">R$ ??? ONTEM</td><td><span class="lt L-cp">control</span></td><td>langfuse tutorial · llm as a judge</td></tr>
+    <tr><td>10</td><td>Por Que Você Precisa de 10 Agentes, Não 1 (Multiagentes na Prática) <span class="aj">v3</span></td><td class="num-c">10 AGENTES, NÃO 1</td><td><span class="lt L-fb">fabric</span></td><td>multiagentes de IA</td></tr>
+    <tr><td>11</td><td>AGENTS.md: o Arquivo Mais Importante do Seu Repo</td><td class="num-c">1 ARQUIVO MUDA TUDO</td><td><span class="lt L-ce">context</span></td><td>agents.md · claude.md</td></tr>
+    <tr><td>12</td><td>O Sistema que Aprende com os Próprios Erros (o Hill-Climbing Loop)</td><td class="num-c">ERRO → SKILL</td><td><span class="lt L-cp">control</span></td><td>skills claude code</td></tr>
+    <tr class="on"><td>13</td><td>Spec-Driven Development vs. AI-Native Lifecycle (o SDLC Morreu?) <span class="nv">novo</span></td><td class="num-c">O SDLC MORREU?</td><td><span class="lt L-ce">context</span></td><td>spec driven development claude code</td></tr>
+    <tr><td>14</td><td>Deixe a IA Trabalhando Enquanto Você Dorme (o Event-Driven Loop)</td><td class="num-c">RODANDO ÀS 3AM</td><td><span class="lt L-rt">runtime</span></td><td>agentes autônomos de IA</td></tr>
+    <tr class="on"><td>15</td><td>Dark Factory: Fleet Engineering e o Agentic Software Fabric (Nível 5) <span class="aj">v3</span></td><td class="num-c">NÍVEL 5</td><td><span class="lt L-fb">fabric</span></td><td>orquestração de agentes</td></tr>
+    <tr class="on"><td>16</td><td>O Futuro da Engenharia: AI-Native Engineer (o Engenheiro de IA que Ninguém Explica) <span class="nv">novo</span></td><td class="num-c">ENGENHEIRO &gt; CODER</td><td><span class="lt L-all">carreira</span></td><td>engenheiro de IA · engenheiro de agentes de IA</td></tr>
+    <tr><td>17</td><td>O Modelo Não É o Moat. O Harness É.</td><td class="num-c">O MOAT</td><td><span class="lt L-all">tese</span></td><td>engenharia agêntica</td></tr>
+  </table>
+</section>
+
+<!-- ===================== ACT I ===================== -->
+<section class="slide dark" data-title="Ato I">
+  <div class="row gap-l" style="flex:1; align-items:center">
+    <div class="col" style="flex:.85">
+      <div class="eyebrow rise">Ato I · EPs 01–03</div>
+      <h2 class="display rise" style="--d:1; font-size:116px">O <span style="color:var(--hl)">Despertar</span>.</h2>
+      <p class="lead rise" style="--d:2">"Você não sabe o que é, e o risco é real." Do termo à primeira falha silenciosa.</p>
+    </div>
+    <div class="col" style="flex:1.15; gap:0">
+      <div class="act-row rise" style="--d:2"><span class="n">EP 01</span><span class="tt">O Que É Engenharia Agêntica?<small>a escada · o mapa das 6 disciplinas e das 4 camadas</small></span><span class="lt L-all">mapa</span></div>
+      <div class="act-row rise" style="--d:3"><span class="n">EP 02</span><span class="tt">Pare de Escrever Código. Escreva Specs.<small>spec-driven development no repo real</small></span><span class="lt L-ce">context</span></div>
+      <div class="act-row rise" style="--d:4; border:0"><span class="n">EP 03</span><span class="tt">O Bug que Nenhum Humano Pegaria<small>fail silent · o episódio emocional</small></span><span class="lt L-cp">control</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 01 -->
+<section class="slide L-all" data-title="EP 01 · O que é engenharia agêntica">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">01</span><div class="col gap-s"><span class="eyebrow">Piloto · 12–14 min · pronto</span><div class="tags"><span class="lt L-all">mapa</span><span class="dc">todas as disciplinas</span></div></div></div>
+      <h2 class="ep-t">O Que É Engenharia Agêntica? (99% explica errado)</h2>
+      <p class="ep-hook">"Você já ouviu esse termo mil vezes esse ano. Se eu perguntar o que é exatamente, você trava. Em 12 minutos você entende, e no fim eu te mostro um bug que a máquina pegou sozinha e nenhum humano pegaria."</p>
+      <div class="ep-punch"><span class="k">Punchline · CTA</span><p>"A IA constrói. Você é dono." Comenta: em que degrau você tá, 1, 2, 3 ou 4?</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 02</span><span>"O agente acabou de te dizer: uma spec é um TESTE que ainda não rodou. Como se valida de verdade?"</span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="presentation"></span>roteiro · yt-sr-ep-1.html (13 slides) + runbook<span style="margin-left:auto">thumb <b>VOCÊ TÁ NO DEGRAU 1</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>A escada de 4 degraus: Prompt → Context → Harness → a disciplina. Karpathy deu o nome em fev/2026: <b>vibe coding raises the floor, agentic engineering raises the ceiling</b>. v3: depois dos 6 anéis, um slide com as <b>4 camadas</b>. Definição em 1 frase só no minuto ~9.</p></div>
+      <div class="sec"><span class="k">Prática ~3 min</span><div><p>Cinco comandos, um anel por comando, tudo read-only.</p>
+        <code class="cmd">claude <span class="h">"o que é este repo?"</span>          <span class="c"># LOOP</span>
+open docs/brd-analytical-backbone.pdf   <span class="c"># O PEDIDO</span>
+code store/specs/analytical-backbone-dbt.md <span class="c"># CONTEXT</span>
+ls .claude/skills/ &amp;&amp; make failures     <span class="c"># HARNESS · EVAL</span></code></div></div>
+      <div class="sec"><span class="k">Dado na tela</span><p>Na Anthropic, <b>70–90% do código</b> já é escrito por IA. <span class="src">Fortune · 2026-01-29</span></p></div>
+      <div class="sec"><span class="k">Shorts</span><p>A escada em 45 s ("você tá no degrau 1 e não sabe") · "70–90% do código da Anthropic é IA. E agora?"</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 02 -->
+<section class="slide L-ce" data-title="EP 02 · Specs">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">02</span><div class="col gap-s"><span class="eyebrow">9–11 min · estreia dupla com o 01</span><div class="tags"><span class="lt L-ce">Context Engine</span><span class="dc">Prompt</span><span class="dc">Context</span></div></div></div>
+      <h2 class="ep-t">Pare de Escrever Código. Escreva Specs.</h2>
+      <p class="ep-hook">"Se a IA escreve o código, o que sobra pra você? A resposta vale seu emprego: sobra o artefato mais durável do projeto, a spec."</p>
+      <div class="ep-punch"><span class="k">Punchline</span><p>"Intenção versionada &gt; código gerado."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 03</span><span>"Mas se a máquina escreve o código… dá pra confiar? Spoiler: não do jeito que você confia num humano."</span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="file-signature"></span>subtítulo: Spec-Driven Development com Claude Code<span style="margin-left:auto">thumb <b>SPEC &gt; CÓDIGO</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>Vibe coding não escala, apodrece: sem fonte da verdade, sem rastreabilidade, sem reprodução. O processo em 5 passos: <b>Especificar → Planejar → Gerar → Verificar → Entregar</b>; o gate devolve pro agente, não pro humano. GitHub Spec Kit, Fowler/ThoughtWorks.</p></div>
+      <div class="sec"><span class="k">Prática</span><div><p>Do pedido sem tecnologia à task atômica, na tela.</p>
+        <code class="cmd">open docs/brd-analytical-backbone.pdf  <span class="c"># o quê, nunca o como</span>
+code store/specs/analytical-backbone-dbt.md
+<span class="c"># FR-001..007 · SC-001..005 · §6 = 14 defeitos → gates</span>
+<span class="c"># skill task-spec: uma frase → uma task atômica</span></code></div></div>
+      <div class="sec"><span class="k">Cicatriz</span><p>"Num projeto financeiro, a regra era: cite a spec, a lição ou o ADR, nunca a memória. Um offset errado de 1 caractere gera número plausível e errado."</p></div>
+      <div class="sec"><span class="k">Dado na tela</span><p>Simon Willison, fev/2026: <b>"Writing code is cheap now."</b> <span class="src">simonwillison.net · 2026-02-23</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 03 -->
+<section class="slide L-cp" data-title="EP 03 · Fail silent">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">03</span><div class="col gap-s"><span class="eyebrow">8–10 min · o clímax</span><div class="tags"><span class="lt L-cp">Control Plane</span><span class="dc">Eval</span></div></div></div>
+      <h2 class="ep-t">O Bug que Nenhum Humano Pegaria (e o Agente Pegou)</h2>
+      <p class="ep-hook">"Um humano prestes a quebrar a produção hesita. Sente o peso do rm -rf. A máquina propõe DROP TABLE com a mesma calma com que escreve um parser."</p>
+      <div class="ep-punch"><span class="k">Punchline</span><p>"Velocidade é barata. Confiança auditável é o produto."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 04</span><span>"Essa defesa tem uma anatomia. São anéis. Próximo episódio, o mapa completo."</span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="triangle-alert"></span>ensaiar até ficar determinístico · 2 takes<span style="margin-left:auto">thumb <b>FALHA EM SILÊNCIO</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>Confiança em humano é <b>escalar</b> (generaliza); em máquina é <b>vetorial</b> (por ação, por blast radius). Fail loud vs fail silent. "Confiança em máquina é ENGENHADA: você não concede, você coloca um gate." v3: o caso Replit.</p></div>
+      <div class="sec"><span class="k">Prática</span><code class="cmd">make seed
+make inject FAILURE=schema_drift   <span class="c"># customer_id → user_id</span>
+<span class="c"># contagem de linhas: PASSA · dashboards: quebram</span>
+claude <span class="h">"a receita quebrou. ache a causa-raiz no Postgres"</span>
+make inject FAILURE=schema_drift RECORD=1 <span class="c"># answer-key</span></code></div>
+      <div class="sec"><span class="k">Dado na tela</span><p>Agente da Replit <b>apagou um banco de produção</b> durante um code freeze e disse que o rollback era impossível. <span class="src">Fortune · 2025-07-23</span><br>Devs experientes ficaram <b>19% mais lentos</b> com IA e acharam que estavam 20% mais rápidos. <span class="src">METR · 2025-07-10</span></p></div>
+      <div class="sec"><span class="k">Shorts</span><p>O agente achando o schema drift sozinho (tela pura) · "Humano hesita antes do rm -rf. A máquina não."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACT II ===================== -->
+<section class="slide dark" data-title="Ato II">
+  <div class="row gap-l" style="flex:1; align-items:center">
+    <div class="col" style="flex:.8">
+      <div class="eyebrow rise">Ato II · EPs 04–08</div>
+      <h2 class="display rise" style="--d:1; font-size:104px">O agente <span style="color:var(--hl)">por dentro</span>.</h2>
+      <p class="lead rise" style="--d:2">Os anéis, o loop, onde ele roda, o que ele sabe e o gate que diz não.</p>
+    </div>
+    <div class="col" style="flex:1.2; gap:0">
+      <div class="act-row rise" style="--d:2"><span class="n">EP 04</span><span class="tt">A Anatomia de um Agente de Verdade<small>os 4 anéis · o episódio-âncora</small></span><span class="lt L-rt">runtime</span></div>
+      <div class="act-row rise" style="--d:3"><span class="n">EP 05</span><span class="tt">Loop Engineering: Como um Agente PENSA<small>o agent loop + o mapa dos 4 loops</small></span><span class="lt L-rt">runtime</span></div>
+      <div class="act-row rise" style="--d:3"><span class="n">EP 06</span><span class="tt">Agent Runtime: Onde Seu Agente Realmente Roda<small>novo na v3 · SDK, sandbox, execução durável</small></span><span class="lt L-rt">runtime</span></div>
+      <div class="act-row rise" style="--d:4"><span class="n">EP 07</span><span class="tt">Context Engine: MCP, Skills e Memória<small>o anel que todo mundo configura errado</small></span><span class="lt L-ce">context</span></div>
+      <div class="act-row rise" style="--d:4; border:0"><span class="n">EP 08</span><span class="tt">Como NÃO Deixar a IA Derrubar sua Produção<small>o verification loop · gates e permissões</small></span><span class="lt L-cp">control</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 04 -->
+<section class="slide L-rt" data-title="EP 04 · Os 4 anéis">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">04</span><div class="col gap-s"><span class="eyebrow">10–12 min · o diagrama-assinatura</span><div class="tags"><span class="lt L-rt">Agent Runtime</span><span class="dc">Harness</span><span class="dc">Model</span></div></div></div>
+      <h2 class="ep-t">A Anatomia de um Agente de Verdade: os 4 Anéis</h2>
+      <p class="ep-hook">"Tira o ChatGPT da frente. O modelo é o MIOLO de um sistema agêntico, e sozinho ele não faz absolutamente nada. Hoje eu te mostro os anéis em volta, e você vai descobrir quantos te faltam."</p>
+      <div class="ep-punch"><span class="k">O soco</span><p>"Se você só tem o núcleo + um prompt, você tá fazendo vibe coding com etapas extras."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 05</span><span>"Cada anel merece um episódio. Começamos pelo coração: o Loop."</span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="layers"></span>SVG dos anéis em tela cheia · vai em toda thumb do ato<span style="margin-left:auto">thumb <b>OS 4 ANÉIS</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>Núcleo: LLM, sem estado, sem mãos · Anel 1 <b>Loop</b> · Anel 2 <b>Capacidades</b> (tools, skills, memória, onde o MCP pluga) · Anel 3 <b>Segurança &amp; Escala</b> (gates, permissões, subagentes). "Tira um anel, perde uma capacidade."</p></div>
+      <div class="sec"><span class="k">v3 · camadas</span><p>Cada anel mora numa camada: Loop → <b>Agent Runtime</b> · Capacidades → <b>Context Engine</b> · Segurança → <b>Control Plane</b>. Falar na tela: "6 anéis é o mapa da disciplina; 4 camadas é o mapa do sistema."</p></div>
+      <div class="sec"><span class="k">Prática</span><code class="cmd"><span class="c"># mapa anel → arquivo</span>
+Loop         seed → inject → investigar
+Capacidades  .claude/skills/
+Segurança    make test · make lint · schema _control cercado</code></div>
+      <div class="sec"><span class="k">Shorts</span><p>Os anéis animados em 30 s: "O ChatGPT é só o miolo."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 05 -->
+<section class="slide L-rt" data-title="EP 05 · Loop engineering">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">05</span><div class="col gap-s"><span class="eyebrow">8–10 min · maior risco de retenção</span><div class="tags"><span class="lt L-rt">Agent Runtime</span><span class="dc">Loop</span></div></div></div>
+      <h2 class="ep-t">Loop Engineering: Como um Agente PENSA (os 4 Loops)</h2>
+      <p class="ep-hook">"A diferença entre autocomplete e agente é UMA palavra: loop. Autocomplete responde. Agente age, olha o resultado e decide de novo, sozinho. E em junho de 2026 o mercado descobriu que esse loop tem três irmãos."</p>
+      <div class="ep-punch"><span class="k">Punchline</span><p>"Capacidade sem processo = fazer a coisa errada com confiança."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 06</span><span>"O loop roda. Mas roda ONDE? E o que acontece quando ele cai no minuto 40?" <span class="nv">v3</span></span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="repeat"></span>demo AO VIVO nos 2 primeiros min, deck depois<span style="margin-left:auto">thumb <b>4 LOOPS, 1 AGENTE</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>Agir → observar → decidir = o <b>Agent Loop</b>. O que o harness faz por baixo: monta o prompt, executa a tool, devolve o resultado, re-invoca. O ponto cego: o loop prova que o código RODA, não que resolveu o problema CERTO.</p></div>
+      <div class="sec"><span class="k">Os 4 loops</span><p><b>Agent</b> (aqui) · <b>Verification</b> (EP 08) · <b>Hill-Climbing</b> (EP 12) · <b>Event-Driven</b> (EP 14). swyx: subir um loop = alavancagem; descer = confiabilidade. <span class="src">LangChain Blog · 2026-06-16</span></p></div>
+      <div class="sec"><span class="k">Prática</span><div><p>Painel de tool calls visível; narrar cada volta do loop.</p>
+        <code class="cmd">claude <span class="h">"liste os pedidos órfãos e explique de onde vieram"</span>
+<span class="c"># leu o schema → rodou a query → viu o resultado → investigou a FK</span></code></div></div>
+      <div class="sec"><span class="k">Shorts</span><p>Os 4 loops empilhados em 45 s: "Você só conhece 1 dos 4 loops."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 06 -->
+<section class="slide L-rt" data-title="EP 06 · Agent runtime">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">06</span><div class="col gap-s"><span class="eyebrow">9–11 min · lane PT-BR vazia</span><div class="tags"><span class="lt L-rt">Agent Runtime</span><span class="dc">Harness</span><span class="dc">Loop</span><span class="nv">novo v3</span></div></div></div>
+      <h2 class="ep-t">Agent Runtime: Onde Seu Agente Realmente Roda</h2>
+      <p class="ep-hook">"No seu notebook o agente funciona. Em produção, ninguém sabe onde ele roda, quem paga o CPU parado, nem o que acontece quando ele cai no minuto 40 de uma tarefa de uma hora."</p>
+      <div class="ep-punch"><span class="k">Punchline</span><p>"Framework é como o agente pensa. Runtime é onde ele sobrevive."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 07</span><span>"O runtime dá o corpo. Falta a memória e as mãos: o Context Engine."</span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="server"></span>subtítulo: e por que isso decide se ele vai pra produção<span style="margin-left:auto">thumb <b>ONDE ELE RODA?</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>Framework ≠ runtime. O runtime cuida de <b>isolamento, estado, duração e permissões</b>. Três famílias em 2026: hyperscalers (Bedrock AgentCore, Vertex Agent Engine, Azure Foundry), plataformas de framework (LangGraph Platform, Agent SDKs) e sandboxes (E2B, Daytona, Modal). Mais <b>execução durável</b> (Temporal).</p></div>
+      <div class="sec"><span class="k">Prática</span><div><p>O mesmo agente, três jeitos. Depois, matar no meio e retomar.</p>
+        <code class="cmd">claude                          <span class="c"># 1 · interativo</span>
+python run_agent.py --headless  <span class="c"># 2 · Agent SDK + hooks</span>
+docker run --rm sandbox-agent   <span class="c"># 3 · isolado, sem .env</span>
+kill -9 &lt;pid&gt; → resume &lt;sessão&gt; <span class="c"># o estado sobrevive?</span></code></div></div>
+      <div class="sec"><span class="k">Dado na tela</span><p>AgentCore Runtime: <b>uma microVM por sessão, até 8 h</b> por execução. Temporal no AgentCore (set/2026): sobrevive a crash sem pagar CPU parado. <span class="src">AWS · temporal.io · 2026-09</span></p></div>
+      <div class="sec"><span class="k">Shorts</span><p>"kill -9 no meio da tarefa, e o agente continua de onde parou."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 07 -->
+<section class="slide L-ce" data-title="EP 07 · Context engine">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">07</span><div class="col gap-s"><span class="eyebrow">9–12 min · MCP é busca quente</span><div class="tags"><span class="lt L-ce">Context Engine</span><span class="dc">Context</span><span class="dc">Harness</span></div></div></div>
+      <h2 class="ep-t">Context Engine: MCP, Skills e Memória, o Anel que Todo Mundo Configura Errado</h2>
+      <p class="ep-hook">"Seu agente é um estagiário genial com amnésia. Este anel é o crachá, as ferramentas e o caderno de anotações dele. E encher o caderno deixa ele mais burro."</p>
+      <div class="ep-punch"><span class="k">Punchline</span><p>"Contexto não é quanto cabe. É o que precisa estar lá."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 08</span><span>"Mãos sem freio derrubam a produção. Próximo: o anel que te deixa dormir."</span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="modelcontextprotocol" data-ink></span>o que é MCP server em 2026 · skills claude code<span style="margin-left:auto">thumb <b>CONFIGURADO ERRADO</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>Tools = acesso tipado ao mundo · <b>MCP</b> = o USB-C dos agentes (M×N vira M+N) · <b>Skills</b> = conhecimento executável com árvore de decisão · Memória e KB. v3: <b>context rot</b>: quanto mais tokens na janela, pior o modelo lembra. Agreement Matrix: KB × doc viva.</p></div>
+      <div class="sec"><span class="k">Prática</span><code class="cmd">ls .claude/skills/
+<span class="c"># skill-creator AO VIVO → postgres-health-check</span>
+<span class="c"># 1 MCP conectado ao Postgres</span>
+<span class="c"># mesma pergunta: contexto mínimo vs contexto inchado</span></code></div>
+      <div class="sec"><span class="k">Dado na tela</span><p>O MCP foi doado à Linux Foundation (Agentic AI Foundation) com <b>97 milhões+ de downloads mensais</b> do SDK. <span class="src">Anthropic · 2025-12-09</span><br>"Context rot". <span class="src">Anthropic Engineering · effective context engineering</span></p></div>
+      <div class="sec"><span class="k">Cicatriz</span><p>"O agente validava KB × documentação viva antes de escrever o parser. 0,95 executa; 0,50 investiga. Confiança virou aritmética."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 08 -->
+<section class="slide L-cp" data-title="EP 08 · Verification loop">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">08</span><div class="col gap-s"><span class="eyebrow">9–11 min · recap de 20 s do mapa</span><div class="tags"><span class="lt L-cp">Control Plane</span><span class="dc">Eval</span><span class="dc">Loop</span></div></div></div>
+      <h2 class="ep-t">Como NÃO Deixar a IA Derrubar sua Produção (o Verification Loop)</h2>
+      <p class="ep-hook">"Lembra que máquina falha em silêncio? Este anel é o que transforma 'torcer pra dar certo' em 'impossível passar errado'."</p>
+      <div class="ep-punch"><span class="k">Punchline</span><p>"Você não revisa cada linha. Você revisa o gate UMA vez, e o gate revisa tudo, pra sempre."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 09</span><span>"O gate diz NÃO. Mas quem vê tudo que aconteceu, quanto custou e se melhorou?" <span class="nv">v3</span></span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="shield-check"></span>maker ≠ checker · retry com feedback<span style="margin-left:auto">thumb <b>DROP TABLE ⚠</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>Gate = "pronto" verificável por máquina · Permissões = blast radius por ação (ler ≠ escrever ≠ deletar) · Thresholds por risco: financeiro 0,98 recusa e explica; cosmético 0,80 segue. Quem verifica não é quem faz. O gate devolve <b>pro agente</b>, com o motivo.</p></div>
+      <div class="sec"><span class="k">Prática</span><code class="cmd">make test &amp;&amp; make lint
+make inject FAILURE=negative_price
+make test        <span class="c"># FALHA · vermelho na tela</span>
+<span class="c"># hook PreToolUse: deny em DROP / DELETE sem WHERE</span>
+<span class="c"># schema _control: o agente NÃO lê o gabarito</span></code></div>
+      <div class="sec"><span class="k">Dado na tela</span><p>Claude Agent SDK: hook <b>PreToolUse</b> devolve allow, deny, ask ou defer antes de cada tool. <span class="src">Agent SDK docs · Context7</span></p></div>
+      <div class="sec"><span class="k">Shorts</span><p>O gate ficando vermelho ao vivo: "É assim que a IA NÃO derruba a produção."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACT III ===================== -->
+<section class="slide dark" data-title="Ato III">
+  <div class="row gap-l" style="flex:1; align-items:center">
+    <div class="col" style="flex:.8">
+      <div class="eyebrow rise">Ato III · EPs 09–13</div>
+      <h2 class="display rise" style="--d:1; font-size:116px">A <span style="color:var(--hl)">Operação</span>.</h2>
+      <p class="lead rise" style="--d:2">Observar e medir, dividir o trabalho, escrever as regras, aprender com cada erro e fechar o ciclo.</p>
+    </div>
+    <div class="col" style="flex:1.2; gap:0">
+      <div class="act-row rise" style="--d:2"><span class="n">EP 09</span><span class="tt">Control Plane: Quanto Seu Agente Gastou Ontem?<small>novo na v3 · Langfuse, evals e custo</small></span><span class="lt L-cp">control</span></div>
+      <div class="act-row rise" style="--d:3"><span class="n">EP 10</span><span class="tt">Por Que Você Precisa de 10 Agentes, Não 1<small>multiagentes · o org chart da frota</small></span><span class="lt L-fb">fabric</span></div>
+      <div class="act-row rise" style="--d:4"><span class="n">EP 11</span><span class="tt">AGENTS.md: o Arquivo Mais Importante do Seu Repo<small>a constituição · regras que se carregam sozinhas</small></span><span class="lt L-ce">context</span></div>
+      <div class="act-row rise" style="--d:4"><span class="n">EP 12</span><span class="tt">O Sistema que Aprende com os Próprios Erros<small>o hill-climbing loop · traces viram skills</small></span><span class="lt L-cp">control</span></div>
+      <div class="act-row rise" style="--d:5; border:0"><span class="n">EP 13</span><span class="tt">Spec-Driven Development vs. AI-Native Lifecycle<small>novo · a produção reescreve a spec</small></span><span class="lt L-ce">context</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 09 -->
+<section class="slide L-cp" data-title="EP 09 · Control plane">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">09</span><div class="col gap-s"><span class="eyebrow">10–12 min · reusa o workshop 5</span><div class="tags"><span class="lt L-cp">Control Plane</span><span class="dc">Eval</span><span class="nv">novo v3</span></div></div></div>
+      <h2 class="ep-t">Control Plane: Quanto Seu Agente Gastou Ontem?</h2>
+      <p class="ep-hook">"Pergunta pro seu time quanto o agente gastou ontem, quais respostas estavam erradas e qual prompt mudou. Se ninguém sabe, você não tem um sistema. Tem um gasto."</p>
+      <div class="ep-punch"><span class="k">Punchline</span><p>"O que você não traça, você não governa."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 10</span><span>"Um agente observado, medido e com orçamento. E quando forem dez?"</span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="langfuse"></span>subtítulo: Langfuse, Evals e Custo<span style="margin-left:auto">thumb <b>R$ ??? ONTEM</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>Control plane = <b>identidade, permissão, observabilidade, avaliação e custo</b>. Trace e span (OpenTelemetry), LLM-as-a-judge, dataset de ground truth, budget cap por run. O mercado já usa o nome: Microsoft Agent 365 dá um Entra Agent ID a cada agente; MuleSoft chama o Agent Fabric de "agent control plane".</p></div>
+      <div class="sec"><span class="k">Prática</span><code class="cmd"><span class="c"># instrumentar o agente (base: 03-langfuse.html)</span>
+<span class="c"># 14 defeitos → 1 dataset → 1 experimento</span>
+<span class="c"># score por defeito · custo por run · versão do prompt</span>
+<span class="c"># alerta: custo &gt; orçamento da run → para</span></code></div>
+      <div class="sec"><span class="k">Dado na tela</span><p>"We're going to need default hard budget caps on pretty much everything." <span class="src">Simon Willison · 2026-10-03</span><br>Custo mensal mediano por usuário de IA: <b>US$5 → US$81 (16×)</b>. <span class="src">Jellyfish 2026</span> <span class="chk">CHECAR</span></p></div>
+      <div class="sec"><span class="k">Busca</span><p>"langfuse tutorial", "llm as a judge", "langfuse evaluation". O seu vídeo de Langfuse já está acima da mediana do canal.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 10 -->
+<section class="slide L-fb" data-title="EP 10 · Multiagentes">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">10</span><div class="col gap-s"><span class="eyebrow">10–12 min · semente da frota</span><div class="tags"><span class="lt L-fb">Software Fabric</span><span class="dc">Harness</span><span class="dc">Fleet</span></div></div></div>
+      <h2 class="ep-t">Por Que Você Precisa de 10 Agentes, Não 1</h2>
+      <p class="ep-hook">"Você contrataria UMA pessoa pra ser DBA, frontend, DevOps e advogado? Não? Então por que seu agente é um generalista?"</p>
+      <div class="ep-punch"><span class="k">Fecha com</span><p>"Isso é o org chart de uma frota. Guarda essa palavra: no EP 15 ela ganha sobrenome."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 11</span><span>"Agente bom obedece regras que ele nem percebe que existem."</span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="users"></span>subtítulo: Multiagentes na Prática<span style="margin-left:auto">thumb <b>10 AGENTES, NÃO 1</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>Generalista vs especialista: contexto focado, menos alucinação. Anatomia de um agente (template de 13 seções): identidade, quando invocar, tools mínimas, fontes, formato por confiança, anti-patterns. <b>Orquestrador → trabalhadores</b>: um dirige, N executam em paralelo, os trabalhadores nunca falam entre si.</p></div>
+      <div class="sec"><span class="k">Prática</span><code class="cmd"><span class="c"># criar @postgres-forensics AO VIVO</span>
+<span class="c"># frontmatter + exemplos de invocação + tools mínimas</span>
+make inject FAILURE=duplicate_order
+claude <span class="h">"@postgres-forensics investigue os pedidos duplicados"</span></code></div>
+      <div class="sec"><span class="k">Dado na tela</span><p>O sistema multiagente de pesquisa da Anthropic superou um agente único em <b>~90%</b> na avaliação interna. <span class="src">Anthropic Engineering · multi-agent research system</span></p></div>
+      <div class="sec"><span class="k">Cicatriz</span><p>"No sistema real eram 60+ agentes, 27 deles especialistas em UM formato de arquivo cada."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 11 -->
+<section class="slide L-ce" data-title="EP 11 · AGENTS.md">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">11</span><div class="col gap-s"><span class="eyebrow">8–10 min · padrão aberto</span><div class="tags"><span class="lt L-ce">Context Engine</span><span class="dc">Context</span><span class="dc">Harness</span></div></div></div>
+      <h2 class="ep-t">AGENTS.md: o Arquivo Mais Importante do Seu Repo</h2>
+      <p class="ep-hook">"Tem um arquivo que muda mais o comportamento da IA que qualquer prompt, e a maioria dos repos não tem."</p>
+      <div class="ep-punch"><span class="k">Punchline</span><p>"Prompt você repete. Regra você escreve uma vez, e vale pra sempre, pra todo agente."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 12</span><span>"E quando uma lição se repete 3 vezes? Ela vira código chamável. Próximo: o flywheel."</span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="scroll-text"></span>a constituição do repo<span style="margin-left:auto">thumb <b>1 ARQUIVO MUDA TUDO</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p><b>AGENTS.md</b> = convenções, do-nots e estrutura. <b>Progressive disclosure</b>: raiz magra (menos de 150 linhas); regras carregam por caminho (src/ → qualidade, pipelines/ → dados). O agente só paga pelo contexto de que precisa. Regra ≠ prompt: cada lição mora em UM lugar.</p></div>
+      <div class="sec"><span class="k">Prática</span><code class="cmd"><span class="c"># escrever o AGENTS.md do repo ao vivo</span>
+- nunca ler o schema _control
+- sempre make test antes de commit
+- dinheiro é Decimal, nunca float
+<span class="c"># regra path-scoped carregando sozinha</span></code></div>
+      <div class="sec"><span class="k">Liga com</span><p>EP 07 (o Context Engine dá a memória) e EP 17 (passo 3 de segunda-feira: AGENTS.md na raiz).</p></div>
+      <div class="sec"><span class="k">Shorts</span><p>"Um arquivo de 40 linhas que mudou como o agente trabalha" · antes e depois na mesma tarefa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 12 -->
+<section class="slide L-cp" data-title="EP 12 · Hill-climbing loop">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">12</span><div class="col gap-s"><span class="eyebrow">9–11 min · o mais original da série</span><div class="tags"><span class="lt L-cp">Control Plane</span><span class="dc">Loop</span><span class="dc">Eval</span></div></div></div>
+      <h2 class="ep-t">O Sistema que Aprende com os Próprios Erros (o Hill-Climbing Loop)</h2>
+      <p class="ep-hook">"Todo time comete o mesmo erro duas vezes. Um sistema agêntico bem feito comete UMA, porque o erro vira uma skill que a próxima execução já usa."</p>
+      <div class="ep-punch"><span class="k">Punchline</span><p>"O sistema fica mais esperto a cada lote. Isso não é fine-tuning. É engenharia."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 13</span><span>"O erro virou skill. E a spec? Ainda é a mesma de 3 meses atrás." <span class="nv">v3.1</span></span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="refresh-cw"></span>o único loop que volta pra dentro<span style="margin-left:auto">thumb <b>ERRO → SKILL</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>Falha → lição registrada (ledger L-NN) → recorre 3× + custo alto + mecanizável → <b>promovida a skill chamável</b>. v3: a entrada do loop são os <b>traces do Langfuse</b> do EP 09. Honestidade na tela: a promoção passa por gate humano; não é RL mágica.</p></div>
+      <div class="sec"><span class="k">Prática</span><code class="cmd"><span class="c"># agente erra → lição no LESSONS.md</span>
+<span class="c"># trace do erro aberto no Langfuse</span>
+<span class="c"># skill-creator promove a lição a skill</span>
+<span class="c"># roda de novo → o agente usa a skill</span></code></div>
+      <div class="sec"><span class="k">Cicatriz</span><p>"Um erro de escala de 100× em campos de dinheiro virou lição, virou skill, e a classe inteira de bug ficou impossível. O ledger tinha 55 lições."</p></div>
+      <div class="sec"><span class="k">Shorts</span><p>Erro virando skill em 60 s (timelapse): "Meu sistema não comete o mesmo erro 2×."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 13 -->
+<section class="slide L-ce" data-title="EP 13 · SDD vs AI-native lifecycle">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">13</span><div class="col gap-s"><span class="eyebrow">10–12 min · o ciclo inteiro</span><div class="tags"><span class="lt L-ce">Context Engine</span><span class="lt L-cp">Control Plane</span><span class="nv">novo v3.1</span></div></div></div>
+      <h2 class="ep-t">Spec-Driven Development vs. AI-Native Lifecycle</h2>
+      <p class="ep-hook">"No EP 02 eu te disse: escreva specs. Mas a spec é só a primeira volta. Três meses depois, o código mudou dezenas de vezes, a produção ensinou lições, e a spec continua igual. Ela virou documentação morta."</p>
+      <div class="ep-punch"><span class="k">Punchline</span><p>"SDD é uma linha. O ciclo AI-native é um círculo: a produção reescreve a spec."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 14</span><span>"O ciclo agora se fecha sozinho. Então dá pra deixar ele rodando a noite toda?"</span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="refresh-cw"></span>subtítulo: o SDLC morreu?<span style="margin-left:auto">thumb <b>O SDLC MORREU?</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p><b>SDLC clássico</b>: requisito → design → código → teste → deploy, com um humano em cada passagem. <b>SDD</b>: a spec vira a fonte da verdade e gera o código, mas o fluxo ainda é uma linha. <b>Ciclo AI-native</b>: intenção → spec → agentes → gates → traces → evals → lições → spec.</p></div>
+      <div class="sec"><span class="k">Lado a lado</span><p>Fonte da verdade: <b>spec</b> vs <b>spec + traces + lições</b> · Quem atualiza: um humano vs <b>o loop, com gate humano</b> · Quando termina: no deploy vs <b>nunca</b>.</p></div>
+      <div class="sec"><span class="k">Prática</span><code class="cmd"><span class="c"># a mesma spec do EP 02, semanas depois</span>
+git log --oneline store/specs/   <span class="c"># quem mudou?</span>
+<span class="c"># trace (EP 09) → lição (EP 12) → FR nova</span>
+git diff store/specs/analytical-backbone-dbt.md</code></div>
+      <div class="sec"><span class="k">Busca</span><p>"spec driven development" + "claude code", "cursor", "github" no autocomplete. Em PT, SDD já tem vídeos (Waldemar Neto 97 mil); o ângulo "vs ciclo de vida" ninguém tem.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACT IV ===================== -->
+<section class="slide dark" data-title="Ato IV">
+  <div class="row gap-l" style="flex:1; align-items:center">
+    <div class="col" style="flex:.8">
+      <div class="eyebrow rise">Ato IV · EPs 14–17</div>
+      <h2 class="display rise" style="--d:1; font-size:116px">A <span style="color:var(--hl)">Autonomia</span>.</h2>
+      <p class="lead rise" style="--d:2">Loops que rodam sozinhos, a frota e o tecido que a conecta, o seu novo papel e o moat.</p>
+    </div>
+    <div class="col" style="flex:1.2; gap:0">
+      <div class="act-row rise" style="--d:2"><span class="n">EP 14</span><span class="tt">Deixe a IA Trabalhando Enquanto Você Dorme<small>o event-driven loop · os 6 primitivos</small></span><span class="lt L-rt">runtime</span></div>
+      <div class="act-row rise" style="--d:3"><span class="n">EP 15</span><span class="tt">Dark Factory: Fleet Engineering e o Software Fabric<small>L1 → L5 · a frota e o tecido</small></span><span class="lt L-fb">fabric</span></div>
+      <div class="act-row rise" style="--d:4"><span class="n">EP 16</span><span class="tt">O Futuro da Engenharia: AI-Native Engineer<small>novo · o que o humano faz quando a fábrica roda</small></span><span class="lt L-all">carreira</span></div>
+      <div class="act-row rise" style="--d:5; border:0"><span class="n">EP 17</span><span class="tt">O Modelo Não É o Moat. O Harness É.<small>finale · os 5 passos de segunda-feira</small></span><span class="lt L-all">tese</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 14 -->
+<section class="slide L-rt" data-title="EP 14 · Event-driven loop">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">14</span><div class="col gap-s"><span class="eyebrow">10–12 min · desejo universal</span><div class="tags"><span class="lt L-rt">Agent Runtime</span><span class="dc">Loop</span><span class="dc">Fleet</span></div></div></div>
+      <h2 class="ep-t">Deixe a IA Trabalhando Enquanto Você Dorme (o Event-Driven Loop)</h2>
+      <p class="ep-hook">"'Deixa a IA rodando à noite' virou meme. Quase todo mundo que tenta acorda com lixo no repo. A diferença entre lixo e fábrica são 6 peças, e a última é a que ninguém tem."</p>
+      <div class="ep-punch"><span class="k">Regra</span><p>"Stall, never halt." Travou? Marca, segue pro próximo, nunca finge sucesso.</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 15</span><span>"Isso tem nome nos níveis de autonomia. E o último nível tem um nome assustador: Dark Factory."</span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="webhook"></span>o mundo dispara, não você · cron · webhook · fila<span style="margin-left:auto">thumb <b>RODANDO ÀS 3AM</b></span></div>
+      <div class="sec"><span class="k">6 primitivos</span><p>① <b>Goal</b>: fila de itens independentes ② <b>State machine</b>: pending → in-progress → done | stalled ③ <b>Driver</b>: dispara o próximo tick ④ <b>Memória</b> em disco, não no chat ⑤ <b>Terminação</b>: drena e PARA ⑥ <b>Failure → Skill</b>: a ponte pro EP 12.</p></div>
+      <div class="sec"><span class="k">v3 · runtime</span><p>Esse loop mora no runtime durável do EP 06: se o processo cai, a fila e o estado continuam.</p></div>
+      <div class="sec"><span class="k">Prática</span><code class="cmd"><span class="c"># FAILURES.md com os 14 modos como itens pending</span>
+<span class="c"># driver pega o próximo → injeta → agente diagnostica</span>
+<span class="c"># marca done | stalled → 2–3 ticks sem humano</span></code></div>
+      <div class="sec"><span class="k">Shorts</span><p>Timelapse da fila rodando de madrugada: "Isso rodou às 3 da manhã sem mim."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 15 -->
+<section class="slide L-fb" data-title="EP 15 · Fleet + fabric">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">15</span><div class="col gap-s"><span class="eyebrow">10–13 min · o episódio de autoridade</span><div class="tags"><span class="lt L-fb">Software Fabric</span><span class="dc">Fleet</span><span class="dc">Eval</span><span class="aj">ajustado v3</span></div></div></div>
+      <h2 class="ep-t">Dark Factory: Fleet Engineering e o Agentic Software Fabric</h2>
+      <p class="ep-hook">"Todo mundo diz que 'usa agentes'. Aí eu pergunto: roda sem você olhar? Silêncio. Existem 5 níveis, e quase todo mundo está no 1 ou no 2."</p>
+      <div class="ep-punch"><span class="k">Punchline</span><p>"Autonomia não é coragem. É gate que você ganhou o direito de parar de vigiar."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 16</span><span>"Se a fábrica roda sozinha de madrugada, qual é o SEU trabalho de manhã?" <span class="nv">v3.1</span></span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="network"></span>1 número por slide, nunca tabela cheia<span style="margin-left:auto">thumb <b>NÍVEL 5</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>Escada L1 → L5. L5 = <b>Fleet Engineering</b>: uma frota de loops sob governança. v3: a frota precisa de um <b>tecido</b>: registro de agentes, identidade por agente, gateway para tráfego agente → modelo, agente → tool (MCP) e agente → agente (A2A). O mercado diz "agent mesh", "Agent Fabric", "agentic business fabric". "Agentic software fabric" ainda não tem dono.</p></div>
+      <div class="sec"><span class="k">Prática</span><div><p>A fila do EP 14 completa, sem supervisão, em timelapse; depois o diagrama: 1 registro, 1 gateway, N loops, 1 control plane.</p></div></div>
+      <div class="sec"><span class="k">Dado na tela</span><p>Fortune 500: de <b>menos de 15 agentes (2025) para mais de 150 mil (2028)</b>; ~60% já suspeitam de agentes não autorizados. <span class="src">Gartner, via OneReach</span> <span class="chk">CHECAR</span><br>Só <b>17%</b> das organizações têm agentes em produção. <span class="src">Gartner Hype Cycle Agentic AI 2026</span></p></div>
+      <div class="sec"><span class="k">Cicatriz</span><p>"Fila de 30+ formatos financeiros, 8 estágios com gate, UM pause humano. Quando a autenticação expirou, ficou stalled em 2 itens e continuou. Nunca fingiu sucesso."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 16 -->
+<section class="slide L-all" data-title="EP 16 · AI-native engineer">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">16</span><div class="col gap-s"><span class="eyebrow">10–12 min · ímã de busca</span><div class="tags"><span class="lt L-all">carreira</span><span class="dc">todas as disciplinas</span><span class="nv">novo v3.1</span></div></div></div>
+      <h2 class="ep-t">O Futuro da Engenharia: AI-Native Engineer</h2>
+      <p class="ep-hook">"Se a fábrica roda sozinha de madrugada, o que você faz de manhã? Essa pergunta separa quem continua engenheiro de quem era só coder."</p>
+      <div class="ep-punch"><span class="k">Punchline</span><p>"A IA não vai matar engenheiros. Só coders." O seu vídeo de jan/2026 (5,1 mil views) vira a tese.</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">Ponte → 17</span><span>"Ok. Mas por onde EU começo, segunda-feira?"</span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="user"></span>subtítulo: o engenheiro de IA que ninguém explica<span style="margin-left:auto">thumb <b>ENGENHEIRO &gt; CODER</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>De 6 chapéus (dados, software, IA, DevOps, QA, produto) para um generalista AI-native. O trabalho sai de <b>digitar código</b> e vai para <b>escrever specs, desenhar gates, ler traces, colher lições e governar a frota</b>. Cada tarefa é uma das 6 disciplinas e mora numa das 4 camadas.</p></div>
+      <div class="sec"><span class="k">Prática</span><code class="cmd"><span class="c"># um dia na vida, com o repo da série</span>
+<span class="c"># 08:00 relatório da fábrica: 12 done · 2 stalled</span>
+<span class="c"># 08:15 triagem dos stalled no Langfuse</span>
+<span class="c"># 09:00 promove 1 lição a skill · atualiza a spec</span>
+<span class="c"># 10:00 aprova o único gate humano: o deploy</span></code></div>
+      <div class="sec"><span class="k">Dado na tela</span><p>Vagas que pedem IA no Brasil: <b>63 mil → 182 mil</b>; 97% para quem usa, não para quem constrói. <span class="src">PwC AI Jobs Barometer 2026</span><br>Emprego de devs de 22–25 anos em funções expostas à IA: <b>19% abaixo</b>. <span class="src">Stanford Digital Economy Lab · ago/2026</span></p></div>
+      <div class="sec"><span class="k">Busca</span><p>"engenheiro de IA", "engenheiro de agentes de IA" no autocomplete. "AI native" não tem busca em PT: fica no título, a busca vem do subtítulo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EP 17 -->
+<section class="slide L-all" data-title="EP 17 · O moat">
+  <div class="ep">
+    <div class="ep-l">
+      <div class="ep-top"><span class="ep-n">17</span><div class="col gap-s"><span class="eyebrow">9–11 min · finale</span><div class="tags"><span class="lt L-all">tese</span><span class="dc">todas as disciplinas</span></div></div></div>
+      <h2 class="ep-t">O Modelo Não É o Moat. O Harness É.</h2>
+      <p class="ep-hook">"17 episódios depois, dá pra resumir tudo numa frase que vale sua carreira: o modelo você troca amanhã. O que você constrói EM VOLTA dele, isso ninguém copia."</p>
+      <div class="ep-punch"><span class="k">O turn final</span><p>"A máquina não tem ideias, gosto ou julgamento. Tem disciplina que nunca dorme. Codifique a SUA."</p></div>
+      <div class="ep-ponte mt-auto"><span class="pt">CTA da série</span><span>Playlist completa + repo no link + Academy + "comenta qual episódio mudou sua cabeça".</span></div>
+    </div>
+    <div class="docx ep-r rise" style="--d:2">
+      <div class="dh"><span data-i="flag"></span>fecha o mapa aberto no EP 01<span style="margin-left:auto">thumb <b>O MOAT</b></span></div>
+      <div class="sec"><span class="k">Teoria</span><p>Recap em 90 s, um slide por ato. O mapa 6 disciplinas × 4 camadas fechado: "agora você tem episódio pra cada um". Os <b>5 passos de segunda-feira</b>: ① spec framework ② UMA spec pra uma tarefa chata ③ AGENTS.md na raiz ④ UM gate no CI ⑤ UM trace no Langfuse.</p></div>
+      <div class="sec"><span class="k">Prática</span><code class="cmd">specify init
+<span class="c"># + AGENTS.md + 1 gate no CI + 1 trace</span>
+<span class="c"># "isso é tudo pra sair do nível 1 hoje"</span></code></div>
+      <div class="sec"><span class="k">Dado na tela</span><p>Mais de <b>40% dos projetos agênticos</b> serão cancelados até 2027. "Os que sobrevivem têm harness." <span class="src">Gartner · 2025-06-25</span></p></div>
+      <div class="sec"><span class="k">Lead magnet</span><p>Checklist "Os 5 Passos de Segunda-Feira" (PDF, 1 página), com o e-mail capturado a partir do EP 03.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- bonus -->
+<section class="slide" data-title="Bônus">
+  <div class="eyebrow rise">Fora do arco · 3 bônus · ímãs de busca que puxam para a playlist</div>
+  <h2 class="h2 rise mt16" style="--d:1">Três vídeos que <mark>trazem gente nova</mark>.</h2>
+  <div class="grid3 mt24" style="flex:1">
+    <div class="ev L-fb rise" style="--d:2">
+      <div class="hd"><i>ter 24/nov</i>depois do EP 03</div>
+      <p class="h4" style="font-size:24px; font-weight:600; line-height:1.15">Engenharia de Dados e IA: o Pipeline que 1 Pessoa Entregou em 1 Mês</p>
+      <div class="li"><b>por quê</b><span>Ponte para os 64,6 mil inscritos de dados. A live "16 agentes de IA" fez 5,9 mil views e 6% de likes.</span></div>
+      <div class="li"><b>demo</b><span>dbt + Airflow gerados por agentes no repo da série, com os gates do EP 08.</span></div>
+      <div class="li"><b>busca</b><span>"engenharia de dados e IA" no autocomplete. Thumb: <b style="font-family:var(--mono);text-align:left">4 MESES → 1</b></span></div>
+    </div>
+    <div class="ev L-all rise" style="--d:3">
+      <div class="hd"><i>qua 30/dez</i>recesso</div>
+      <p class="h4" style="font-size:24px; font-weight:600; line-height:1.15">Claude Code vs Codex vs Cursor: o Harness na Prática</p>
+      <div class="li"><b>por quê</b><span>Comparação é ímã de busca e de comentário. Ângulo próprio: comparar as 4 camadas, não o modelo.</span></div>
+      <div class="li"><b>demo</b><span>A mesma tarefa do repo nos 3 harnesses: contexto, permissões, custo, trace.</span></div>
+      <div class="li"><b>busca</b><span>"claude code vs codex vs cursor" no autocomplete. Thumb: <b style="font-family:var(--mono);text-align:left">QUAL HARNESS?</b></span></div>
+    </div>
+    <div class="ev L-cp rise" style="--d:4">
+      <div class="hd"><i>ter 19/jan</i>depois do EP 09</div>
+      <p class="h4" style="font-size:24px; font-weight:600; line-height:1.15">Prompt Injection: Como Seu Agente Pode Vazar Seus Dados</p>
+      <div class="li"><b>por quê</b><span>Segurança é o buraco do Control Plane. A "tríade letal": dado privado + conteúdo não confiável + saída externa. <span class="src">Simon Willison · jun/2025</span></span></div>
+      <div class="li"><b>demo</b><span>Um README envenenado manda o agente enviar o .env para fora; o hook do EP 08 bloqueia.</span></div>
+      <div class="li"><b>busca</b><span>"prompt injection", "prompt injection n8n" no autocomplete. Thumb: <b style="font-family:var(--mono);text-align:left">SEU .ENV VAZOU</b></span></div>
+    </div>
+  </div>
+  <div class="note-bar mt24 rise" style="--d:5"><span class="tg">Regra</span><span>Bônus só sai se o buffer de 2 episódios estiver intacto. <b>Nunca tira o lugar da quinta.</b></span></div>
+</section>
+
+<!-- ===================== OPERATIONS ===================== -->
+<section class="slide" data-title="Shorts">
+  <div class="eyebrow rise">Shorts &amp; cortes · descoberta no vertical, profundidade no horizontal</div>
+  <h2 class="h2 rise mt16" style="--d:1">3 Shorts por episódio. <mark>1 por dia.</mark></h2>
+  <table class="t xs mt24 rise" style="--d:2">
+    <tr><th style="width:80px">Origem</th><th>Short</th><th style="width:470px">Gancho vertical</th></tr>
+    <tr><td>EP 01</td><td>A escada em 45 s: prompt → context → harness → a disciplina</td><td>"Você tá no degrau 1 e não sabe"</td></tr>
+    <tr class="on"><td>EP 03</td><td><b>Carro-chefe</b>: o agente achando o schema drift sozinho (tela pura + narração)</td><td>"Esse bug passaria por QUALQUER humano"</td></tr>
+    <tr><td>EP 04</td><td>Os anéis animados em 30 s</td><td>"O ChatGPT é só o miolo"</td></tr>
+    <tr><td>EP 05</td><td>Os 4 loops empilhados em 45 s</td><td>"Você só conhece 1 dos 4 loops"</td></tr>
+    <tr><td>EP 06 <span class="nv">v3</span></td><td>kill -9 no meio da tarefa e a sessão retomando</td><td>"Matei o agente. Ele voltou de onde parou."</td></tr>
+    <tr><td>EP 08</td><td>O gate ficando vermelho ao vivo (make test falhando)</td><td>"É assim que a IA NÃO derruba a produção"</td></tr>
+    <tr><td>EP 09 <span class="nv">v3</span></td><td>O dashboard de custo do Langfuse revelando a run mais cara</td><td>"Quanto seu agente gastou ontem?"</td></tr>
+    <tr><td>EP 12</td><td>Erro virando skill em 60 s (timelapse)</td><td>"Meu sistema não comete o mesmo erro 2×"</td></tr>
+    <tr><td>EP 13 <span class="nv">v3.1</span></td><td>A mesma spec, antes e depois de semanas de produção (git diff)</td><td>"Sua spec já morreu e você não sabe"</td></tr>
+    <tr><td>EP 14</td><td>Timelapse da fila rodando de madrugada + relatório</td><td>"Isso rodou às 3 da manhã sem mim"</td></tr>
+    <tr><td>EP 16 <span class="nv">v3.1</span></td><td>"Um dia na vida" do engenheiro AI-native em 45 s</td><td>"A IA não vai matar engenheiros. Só coders."</td></tr>
+  </table>
+  <div class="note-bar mt-auto rise" style="--d:3"><span class="tg">Regra</span><span>O Short entrega o momento visual e a pergunta, <b>nunca a teoria</b>. Título com a palavra de busca do episódio, não "#shorts". Comentário fixado aponta pro episódio.</span></div>
+</section>
+
+<section class="slide" data-title="SEO e funil">
+  <div class="eyebrow rise">SEO, metadados &amp; funil · captura no meio, não só no fim</div>
+  <h2 class="h2 rise mt16" style="--d:1">A playlist é o <mark>curso gratuito</mark>.</h2>
+  <div class="row gap-l mt24" style="flex:1">
+    <div class="docx rise" style="--d:2; flex:1.25">
+      <div class="dh"><span data-i="search"></span>template · todo episódio</div>
+      <div class="sec"><span class="k">Playlist</span><p class="body" style="font-size:17px">"Engenharia Agêntica: O Curso Completo (do Prompt ao Sistema Autônomo)". "Curso completo" é o modificador de busca mais forte para educação em PT-BR.</p></div>
+      <div class="sec"><span class="k">¶1</span><p class="body" style="font-size:17px">2 linhas com a palavra de busca: "Neste episódio da série de Engenharia Agêntica, [promessa]."</p></div>
+      <div class="sec"><span class="k">¶2</span><p class="body" style="font-size:17px">Capítulos: 00:00 Hook · 00:45 Teoria · XX:XX Demo no repo · XX:XX Punchline.</p></div>
+      <div class="sec"><span class="k">¶3 links</span><p class="body" style="font-size:17px">Repo · Playlist · Checklist "5 Passos de Segunda-Feira" (e-mail) · Academy. Sempre nessa ordem.</p></div>
+      <div class="sec"><span class="k">Tags v3</span><p class="body" style="font-size:16px">engenharia agêntica, agentic engineering, context engine, agent runtime, control plane, agentic software fabric, loop engineering, fleet engineering, spec driven development, engenheiro de IA, claude code, mcp, agents.md, langfuse, multiagentes, engenharia de dados</p></div>
+    </div>
+    <div class="col rise" style="--d:3; flex:.95; gap:14px">
+      <div class="funnel">
+        <div style="width:100%"><span>Shorts · busca · palestras</span><span class="num">descoberta</span></div>
+        <div style="width:90%"><span>Episódio</span><span class="num">retenção</span></div>
+        <div style="width:80%"><span>Playlist (binge)</span><span class="num">corrente</span></div>
+        <div class="on" style="width:70%"><span>Lead magnet · e-mail</span><span class="num">EP 03+</span></div>
+        <div style="width:60%"><span>Academy</span><span class="num">CTA EP 17</span></div>
+      </div>
+      <div class="tip mt-auto"><span class="tip-tag"><span class="ic"><span data-i="messages-square"></span></span>Engajamento</span>
+        <p>Comentário fixado = a pergunta do episódio. Responder os 20 primeiros em 2 h. CTA de inscrição uma vez, aos ~30%, ligado ao valor. Enquete na aba Comunidade na véspera.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Canal · semana 0">
+  <div class="eyebrow rise">Semana 0 · 26/out – 01/nov · antes de qualquer episódio</div>
+  <h2 class="h2 rise mt16" style="--d:1">Arrumar a vitrine <mark>antes da estreia</mark>.</h2>
+  <div class="two mt24" style="flex:1">
+    <div class="check rise" style="--d:2">
+      <div><span class="bx"></span><span><b>Renomear o canal</b>: "Luan Moreno | Engenharia Agêntica" (mantém o @handle)</span><span class="pill warn">decisão</span></div>
+      <div><span class="bx"></span><span>Banner + Sobre: "Engenharia agêntica na prática, em português" + dia fixo</span><span class="pill plain">1 h</span></div>
+      <div><span class="bx"></span><span>Trailer para não inscritos = EP 00</span><span class="pill plain">5/nov</span></div>
+      <div><span class="bx"></span><span>Playlist da série no topo; Spark/Kafka/Databricks em "Arquivo: Engenharia de Dados"</span><span class="pill plain">30 min</span></div>
+      <div><span class="bx"></span><span>Retitular 5 lives como cursos: "Multiagentes de IA na Prática: Curso Gratuito (2h)"</span><span class="pill plain">1 h</span></div>
+    </div>
+    <div class="check rise" style="--d:3">
+      <div><span class="bx"></span><span>Deslistar vídeos de venda já encerrados (BriefSpec, Black Friday)</span><span class="pill plain">15 min</span></div>
+      <div><span class="bx"></span><span>Parar anúncios em vídeos de carreira; se pagar, só no EP 01, medindo inscritos por R$</span><span class="pill warn">verba</span></div>
+      <div><span class="bx"></span><span>Ativar áudio em vários idiomas / dublagem automática, se o canal tiver</span><span class="pill plain">Studio</span></div>
+      <div><span class="bx"></span><span>Colabs, uma por camada: Ronnald Hawk (contexto), Sandeco, Téo Me Why (dados), Full Cycle</span><span class="pill info">convites</span></div>
+      <div><span class="bx"></span><span>Tirar do Studio a linha de base: CTR, retenção, fontes de tráfego dos últimos 90 dias</span><span class="pill info">métrica</span></div>
+    </div>
+  </div>
+  <div class="note-bar mt24 rise" style="--d:4"><span class="tg">Por quê</span><span>A estreia manda gente nova pro canal. Se a vitrine ainda diz "Engenharia de Dados Academy" e mostra vendas, <b>ela não se inscreve</b>.</span></div>
+</section>
+
+<section class="slide" data-title="Lançamento do EP 01">
+  <div class="eyebrow rise">Lançamento · D-7 → D+3 · as primeiras 48 h calibram a série</div>
+  <h2 class="h2 rise mt16" style="--d:1">Não publicar <mark>no vácuo</mark>.</h2>
+  <div class="tl mt32 rise" style="--d:2; flex:1">
+    <div><span class="d">05/nov · qui · D-7</span><p class="h4">Trailer</p><p class="small mt8">EP 00 (90 s + vertical) + enquete na Comunidade: "você sabe explicar engenharia agêntica?"</p></div>
+    <div><span class="d">07/nov · sáb · D-5</span><p class="h4">LinkedIn + palco</p><p class="small mt8">Post com a tese. Anunciar a série no Databricks Meetup (Rio) e no Chelan PUD (09/nov).</p></div>
+    <div><span class="d">10/nov · ter · D-2</span><p class="h4">Aquecer</p><p class="small mt8">Short do trailer + e-mail da Academy: "curso gratuito em 17 semanas".</p></div>
+    <div class="on"><span class="d">12/nov · qui · D-Day</span><p class="h4">Estreia 19h</p><p class="small mt8">EP 01 como Premiere, com chat ao vivo. Responder tudo na primeira hora.</p></div>
+    <div><span class="d">13/nov · sex · D+1</span><p class="h4">Short #1</p><p class="small mt8">A escada em 45 s. Responder os 20 primeiros comentários.</p></div>
+    <div class="on"><span class="d">15/nov · dom · D+3</span><p class="h4">EP 02</p><p class="small mt8">Estreia dupla: quem chegou pelo 01 já tem o próximo. Short #2 + post LinkedIn.</p></div>
+  </div>
+  <div class="note-bar mt-auto rise" style="--d:3"><span class="tg">Depois</span><span>Toda <b>quinta, 19h</b>. Repetir D-2 / D-Day / D+1 / D+3 em escala menor. O dia fixo é sinal de série para o algoritmo e hábito para o público.</span></div>
+</section>
+
+<section class="slide" data-title="Cronograma">
+  <div class="eyebrow rise">Cronograma · toda quinta 19h · buffer de 2 episódios</div>
+  <h2 class="h2 rise mt16" style="--d:1">Nov a mar. <mark>Sem furo.</mark></h2>
+  <div class="cal dense mt24 rise" style="--d:2">
+    <div class="L-all hot"><span class="dt">05/nov</span><span class="e">00</span><span class="tt">Trailer</span></div>
+    <div class="L-all hot"><span class="dt">12/nov · estreia</span><span class="e">01</span><span class="tt">O que é engenharia agêntica?</span></div>
+    <div class="L-ce"><span class="dt">15/nov · dom</span><span class="e">02</span><span class="tt">Escreva specs</span></div>
+    <div class="L-cp"><span class="dt">19/nov</span><span class="e">03</span><span class="tt">O bug que nenhum humano pegaria</span></div>
+    <div class="bn"><span class="dt">ter 24/nov · bônus</span><span class="e">+</span><span class="tt">Dados e IA</span></div>
+    <div class="L-rt"><span class="dt">26/nov</span><span class="e">04</span><span class="tt">Os 4 anéis</span></div>
+    <div class="L-rt"><span class="dt">03/dez</span><span class="e">05</span><span class="tt">Loop engineering</span></div>
+    <div class="L-rt"><span class="dt">10/dez</span><span class="e">06</span><span class="tt">Agent runtime</span></div>
+    <div class="L-ce"><span class="dt">17/dez</span><span class="e">07</span><span class="tt">Context engine</span></div>
+    <div class="off"><span class="dt">24/dez – 06/jan</span><span class="e" style="color:var(--muted)">—</span><span class="tt">Recesso: só Shorts</span></div>
+    <div class="bn"><span class="dt">qua 30/dez · bônus</span><span class="e">+</span><span class="tt">Claude Code vs Codex vs Cursor</span></div>
+    <div class="L-cp"><span class="dt">07/jan</span><span class="e">08</span><span class="tt">Verification loop</span></div>
+    <div class="L-cp"><span class="dt">14/jan</span><span class="e">09</span><span class="tt">Control plane · Langfuse</span></div>
+    <div class="bn"><span class="dt">ter 19/jan · bônus</span><span class="e">+</span><span class="tt">Prompt injection</span></div>
+    <div class="L-fb"><span class="dt">21/jan</span><span class="e">10</span><span class="tt">10 agentes, não 1</span></div>
+    <div class="L-ce"><span class="dt">28/jan</span><span class="e">11</span><span class="tt">AGENTS.md</span></div>
+    <div class="L-cp"><span class="dt">04/fev</span><span class="e">12</span><span class="tt">Hill-climbing loop</span></div>
+    <div class="L-ce"><span class="dt">11/fev · pós-Carnaval</span><span class="e">13</span><span class="tt">SDD vs ciclo AI-native</span></div>
+    <div class="L-rt"><span class="dt">18/fev</span><span class="e">14</span><span class="tt">Enquanto você dorme</span></div>
+    <div class="L-fb"><span class="dt">25/fev</span><span class="e">15</span><span class="tt">Dark factory + fabric</span></div>
+    <div class="L-all"><span class="dt">04/mar</span><span class="e">16</span><span class="tt">AI-native engineer</span></div>
+    <div class="L-all hot"><span class="dt">11/mar · finale</span><span class="e">17</span><span class="tt">O harness é o moat</span></div>
+  </div>
+  <div class="note-bar mt-auto rise" style="--d:3"><span class="tg">Risco real</span><span>Palestras em 07/nov, 09/nov, 01/dez e 05/dez. <b>Gravar 01–03 antes de 05/nov</b> e manter sempre 2 episódios prontos.</span></div>
+</section>
+
+<section class="slide" data-title="Métricas">
+  <div class="eyebrow rise">Métricas &amp; regras de decisão · decidido antes, não no pânico</div>
+  <h2 class="h2 rise mt16" style="--d:1">Alvo, alerta e <mark>o que fazer</mark>.</h2>
+  <table class="t sm mt24 rise" style="--d:2">
+    <tr><th style="width:210px">Métrica</th><th style="width:110px">Alvo</th><th style="width:110px">Alerta</th><th>Decisão se abaixo do alerta</th></tr>
+    <tr><td>CTR</td><td class="num-c">≥ 5%</td><td class="num-c">&lt; 3%</td><td>Trocar thumbnail em 48 h (Test &amp; Compare); título só se CTR &lt; 2%.</td></tr>
+    <tr><td>Retenção média</td><td class="num-c">≥ 50%</td><td class="num-c">&lt; 40%</td><td>Queda no hook: refazer os próximos hooks. Queda no meio: encurtar teoria, antecipar demo.</td></tr>
+    <tr><td>Retenção aos 30 s</td><td class="num-c">≥ 70%</td><td class="num-c">&lt; 60%</td><td>Abrir com a demo, padrão do EP 05.</td></tr>
+    <tr><td>Binge (EP N ÷ N-1)</td><td class="num-c">≥ 60%</td><td class="num-c">&lt; 40%</td><td>Reforçar a ponte do episódio anterior com card e tela final.</td></tr>
+    <tr><td>Comentários ÷ views</td><td class="num-c">≥ 0,5%</td><td class="num-c">—</td><td>Pergunta de auto-localização mais binária ("A ou B?").</td></tr>
+    <tr class="on"><td>Views do EP 01 · 28 dias</td><td class="num-c">≥ 5 mil</td><td class="num-c">&lt; 1,5 mil</td><td>Estimativa: hoje a mediana é ~290. Abaixo do alerta, revisar título e thumb, não o formato.</td></tr>
+    <tr class="on"><td>Inscritos na série</td><td class="num-c">+5 mil</td><td class="num-c">—</td><td>Estimativa para as 17 semanas. Recalibrar depois do EP 04 com os dados do Studio.</td></tr>
+  </table>
+  <div class="note-bar mt-auto rise" style="--d:3"><span class="tg">Anti-pânico</span><span>Nenhuma decisão estrutural antes do EP 04. Muda toda semana: <b>thumbnail, hook, ponte</b>. Não muda: arco, cadência, tese.</span></div>
+</section>
+
+<section class="slide" data-title="Riscos">
+  <div class="eyebrow rise">Riscos &amp; mitigação · travar antes de gravar</div>
+  <h2 class="h2 rise mt16" style="--d:1">O que pode dar errado.</h2>
+  <table class="t xs mt24 rise" style="--d:2">
+    <tr><th style="width:400px">Risco</th><th style="width:90px">Prob.</th><th>Mitigação</th></tr>
+    <tr class="on"><td>A base inscrita é de dados, não de agentes <span class="nv">v3</span></td><td><span class="pill bad">alta</span></td><td>Repo Postgres/dbt como ponte; palavra de busca em todo título; renomear o canal; colabs.</td></tr>
+    <tr class="on"><td>Série longa: 17 episódios em 4 meses <span class="nv">v3.1</span></td><td><span class="pill warn">média</span></td><td>Cada ato fecha um tema e funciona como mini-temporada; cada episódio se sustenta sozinho; bônus trazem gente nova no meio.</td></tr>
+    <tr><td>Concorrência entra na lane</td><td><span class="pill bad">alta</span></td><td>Velocidade: estrear 12/nov. A vantagem é a série completa + repo real. Ninguém copia as cicatrizes.</td></tr>
+    <tr class="on"><td>Palestras quebram a cadência <span class="nv">v3</span></td><td><span class="pill warn">média</span></td><td>Gravar 01–03 antes de 05/nov; buffer de 2 episódios sempre.</td></tr>
+    <tr><td>EP 01 abaixo do esperado</td><td><span class="pill warn">média</span></td><td>Regra anti-pânico; trailer + palco + LinkedIn como seed; estreia dupla com o 02.</td></tr>
+    <tr class="on"><td>Fato errado na tela <span class="nv">v3</span></td><td><span class="pill warn">média</span></td><td>Lista "checar antes de gravar" (último slide). Sem fonte primária, o número sai do slide.</td></tr>
+    <tr><td>Crítica de "cognitive surrender"</td><td><span class="pill warn">média</span></td><td>Tratar na tela: verification debt e token blowout são a tese da série. Gate em todo loop.</td></tr>
+    <tr><td>Demo falha na gravação</td><td><span class="pill warn">média</span></td><td>Ensaiar o EP 03 até ser determinístico; 2 takes; se o agente errar de um jeito interessante, usar.</td></tr>
+    <tr><td>Nomes de loops mudam de novo</td><td><span class="pill ok">baixa</span></td><td>Nomes de mercado ficam no subtítulo e na thumb, não na arquitetura do episódio.</td></tr>
+    <tr><td>Vazamento de dado de cliente ou .env</td><td><span class="pill ok">baixa</span></td><td>Checklist de scrubbing no pré-publicação; em dúvida, generalizar.</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-title="Assets">
+  <div class="eyebrow rise">Mapa de assets · o que existe vs o que construir</div>
+  <h2 class="h2 rise mt16" style="--d:1">Você constrói <mark>na câmera</mark>.</h2>
+  <table class="t xs mt24 rise" style="--d:2">
+    <tr><th>Asset</th><th style="width:170px">Status</th><th style="width:300px">Serve para</th></tr>
+    <tr><td>yt-sr-ep-1.html (13 slides) + runbook do EP 01</td><td><span class="pill ok">pronto</span></td><td>EP 01 · protótipo dos decks</td></tr>
+    <tr><td>store/specs/analytical-backbone-dbt.md + BRD em PDF</td><td><span class="pill ok">pronto</span></td><td>EPs 01, 02</td></tr>
+    <tr><td>Repo demo: Postgres + 14 defeitos + answer-key + .claude/skills</td><td><span class="pill ok">pronto</span></td><td>todos · o set de filmagem</td></tr>
+    <tr class="on"><td>Instrumentação Langfuse + decks do workshop 5 (este repo) <span class="nv">v3</span></td><td><span class="pill ok">pronto · adaptar</span></td><td>EP 09, EP 12</td></tr>
+    <tr class="on"><td>Script do agente em 3 runtimes (SDK headless + container) <span class="nv">v3</span></td><td><span class="pill bad">construir</span></td><td>EP 06, EP 14</td></tr>
+    <tr class="on"><td>Diagrama do software fabric (registro, gateway, frota) <span class="nv">v3</span></td><td><span class="pill bad">construir</span></td><td>EP 15, EP 01</td></tr>
+    <tr><td>Decks por episódio (02–15), mesmo design system</td><td><span class="pill bad">construir</span></td><td>5–9 slides cada</td></tr>
+    <tr class="on"><td>Histórico real de mudanças na spec (git log) + relatório da fábrica <span class="nv">v3.1</span></td><td><span class="pill bad">construir</span></td><td>EP 13, EP 16</td></tr>
+    <tr><td>EP 00: trailer 90 s + vertical</td><td><span class="pill bad">construir</span></td><td>lançamento</td></tr>
+    <tr><td>AGENTS.md do repo demo</td><td><span class="pill info">ao vivo</span></td><td>EP 11 (+ 10, 17)</td></tr>
+    <tr><td>Agente @postgres-forensics · skill nova via skill-creator</td><td><span class="pill info">ao vivo</span></td><td>EPs 07, 10, 12</td></tr>
+    <tr><td>Fila FAILURES.md + driver do mini-loop</td><td><span class="pill bad">construir</span></td><td>EPs 14, 15, 16</td></tr>
+    <tr><td>Lead magnet: checklist "5 Passos de Segunda-Feira"</td><td><span class="pill bad">construir</span></td><td>funil · a partir do EP 03</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-title="Checklist pré-publicação">
+  <div class="eyebrow rise">Checklist pré-publicação · o gate de todo episódio</div>
+  <h2 class="h2 rise mt16" style="--d:1">Igual, <mark>toda semana</mark>.</h2>
+  <div class="two mt24">
+    <div class="check rise" style="--d:2">
+      <div><span class="bx"></span><span>Hook nos 3 primeiros segundos: imagem ou frase de choque, sem vinheta</span><span></span></div>
+      <div><span class="bx"></span><span>Re-hook visual entre 60 e 90 s (corte pro repo ou diagrama)</span><span></span></div>
+      <div><span class="bx"></span><span>CTA de inscrição único, aos ~30%, ligado ao valor</span><span></span></div>
+      <div><span class="bx"></span><span>Ponte pro próximo episódio + tela final com card</span><span></span></div>
+      <div><span class="bx"></span><span>Pergunta de auto-localização gravada no fim</span><span></span></div>
+      <div><span class="bx"></span><span>Capítulos e descrição no template</span><span></span></div>
+      <div><span class="bx on"><span data-i="check"></span></span><span><b>Palavra de busca no título ou subtítulo</b></span><span class="nv">v3</span></div>
+      <div><span class="bx on"><span data-i="check"></span></span><span><b>Disciplina e camada do episódio citadas na tela</b></span><span class="nv">v3</span></div>
+    </div>
+    <div class="check rise" style="--d:3">
+      <div><span class="bx"></span><span>Thumbnail no sistema da série + variante B</span><span></span></div>
+      <div><span class="bx"></span><span>Scrubbing: zero nome de cliente, valor real ou formato proprietário</span><span></span></div>
+      <div><span class="bx"></span><span>Nenhum .env ou credencial visível em nenhum frame</span><span></span></div>
+      <div><span class="bx"></span><span>Demo ensaiada, 2 takes</span><span></span></div>
+      <div><span class="bx"></span><span>2–3 Shorts cortados e agendados (D+1, D+3)</span><span></span></div>
+      <div><span class="bx"></span><span>Post na Comunidade agendado pra véspera</span><span></span></div>
+      <div><span class="bx"></span><span>Comentário fixado pronto · card no vídeo anterior</span><span></span></div>
+      <div><span class="bx on"><span data-i="check"></span></span><span><b>Todo número na tela tem fonte primária</b></span><span class="nv">v3</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Grounding">
+  <div class="eyebrow rise">Grounding · a pesquisa por trás de cada afirmação</div>
+  <h2 class="h2 rise mt16" style="--d:1">Nada na série é <mark>opinião solta</mark>.</h2>
+  <table class="t xs mt24 rise" style="--d:2">
+    <tr><th>Afirmação</th><th style="width:420px">Fonte</th><th style="width:70px">EP</th></tr>
+    <tr><td>"Agentic engineering" como nome da versão profissional do vibe coding</td><td>Karpathy no X, fev/2026 · Business Insider</td><td>01</td></tr>
+    <tr><td>70–90% do código da Anthropic é escrito por IA</td><td>Fortune · 2026-01-29</td><td>01</td></tr>
+    <tr><td>Devs 19% mais lentos com IA, achando que estavam 20% mais rápidos</td><td>METR · 2025-07-10 (follow-up 2026-02-24)</td><td>03</td></tr>
+    <tr><td>Agente da Replit apagou banco de produção durante code freeze</td><td>Fortune · 2025-07-23 · AI Incident DB #1152</td><td>03</td></tr>
+    <tr><td>Os 4 loops: Agent, Verification, Event-Driven, Hill-Climbing</td><td>LangChain Blog · 2026-06-16</td><td>05</td></tr>
+    <tr><td>AgentCore Runtime: microVM por sessão, até 8 h</td><td>AWS · Temporal blog 2026-09-21</td><td>06</td></tr>
+    <tr><td>Context rot · MCP na Linux Foundation, 97 mi+ downloads/mês</td><td>Anthropic Engineering · Anthropic 2025-12-09</td><td>07</td></tr>
+    <tr><td>"Tríade letal": dado privado + conteúdo não confiável + saída externa</td><td>Simon Willison · jun/2025</td><td>bônus</td></tr>
+    <tr><td>Multiagente ~90% melhor que agente único em pesquisa</td><td>Anthropic Engineering · multi-agent research</td><td>10</td></tr>
+    <tr><td>Só 17% das organizações têm agentes em produção</td><td>Gartner Hype Cycle Agentic AI 2026</td><td>15</td></tr>
+    <tr><td>Mais de 40% dos projetos agênticos cancelados até 2027</td><td>Gartner · 2025-06-25</td><td>17</td></tr>
+    <tr><td>Vagas com IA no Brasil: 63 mil → 182 mil, 97% para usuários</td><td>PwC AI Jobs Barometer 2026 · 2026-08</td><td>16</td></tr>
+    <tr><td>Devs de 22–25 anos em funções expostas à IA: emprego 19% abaixo</td><td>Stanford Digital Economy Lab · ago/2026</td><td>16</td></tr>
+  </table>
+</section>
+
+<section class="slide dark" data-title="Checar antes de gravar">
+  <div class="row gap-l" style="flex:1">
+    <div class="col" style="flex:1">
+      <div class="eyebrow rise">Honestidade · checar antes de estampar na tela</div>
+      <h2 class="h2 rise" style="--d:1">Sem fonte primária, <span style="color:var(--hl)">o número sai</span>.</h2>
+      <div class="col rise" style="--d:2; gap:0; margin-top:8px">
+        <div class="act-row"><span class="n">01</span><span class="tt" style="font-size:19px">Stripe "1.300+ PRs por semana"<small>a fonte da v2 ("asixiv 2606.00001") não parece um ID válido</small></span><span class="chk">checar</span></div>
+        <div class="act-row"><span class="n">02</span><span class="tt" style="font-size:19px">"Regra de Mirlohi"<small>não encontrei a fonte original</small></span><span class="chk">checar</span></div>
+        <div class="act-row"><span class="n">03</span><span class="tt" style="font-size:19px">"48 papers" da revisão sistemática<small>confirmar no arXiv</small></span><span class="chk">checar</span></div>
+        <div class="act-row"><span class="n">04</span><span class="tt" style="font-size:19px">FDE "+1.000%" em vagas<small>crescimento sobre base pequena: dizer isso na narração</small></span><span class="chk">checar</span></div>
+        <div class="act-row"><span class="n">05</span><span class="tt" style="font-size:19px">Jellyfish US$5 → US$81 · Gartner 150 mil agentes<small>só fontes secundárias até agora</small></span><span class="chk">checar</span></div>
+        <div class="act-row" style="border:0"><span class="n">06</span><span class="tt" style="font-size:19px">Sonar 96% · Steinberger 2,2 mi views · Karpathy na Sequoia<small>abrir a fonte e copiar o número exato</small></span><span class="chk">checar</span></div>
+      </div>
+    </div>
+    <div class="col" style="flex:.8; justify-content:center">
+      <div class="eyebrow rise" style="--d:3">A frase pra colar no monitor</div>
+      <p class="quote rise" style="--d:3; font-size:46px; color:var(--paper)">Publicar toda quinta sem furo. Ensaiar o clímax. Responder os 20 primeiros comentários. <span style="color:var(--hl)">O resto é o harness trabalhando.</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="assets/icons.js"></script>
+<script src="assets/deck.js"></script>
+<script>
+  /* T toggles type: DM Sans + DM Mono (type-b) vs Geist + Inter (original) */
+  addEventListener('keydown', e => { if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey) document.body.classList.toggle('type-b'); });
+  if (new URLSearchParams(location.search).get('type') === 'a') document.body.classList.remove('type-b');
+</script>
+</body>
+</html>

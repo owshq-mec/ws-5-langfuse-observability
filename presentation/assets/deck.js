@@ -5,6 +5,10 @@
   const pad = n => String(n).padStart(2, '0');
   const title = document.body.dataset.deck || '';
   const part = document.body.dataset.part || '';
+  const brand = document.body.dataset.brand
+    ? `<span class="bm"></span><span>${document.body.dataset.brand}</span>`
+    : `<span data-i="langfuse-wordmark"></span><span class="x">× AIDE · Workshop 5</span>`;
+  const foot = document.body.dataset.footer || 'Orbisa · Helix · Langfuse — fictional company';
 
   slides.forEach((s, i) => {
     const slot = document.createElement('div');
@@ -13,13 +17,13 @@
     slot.appendChild(s);
     if (!s.querySelector('.topbar')) {
       s.insertAdjacentHTML('afterbegin',
-        `<div class="topbar"><div class="brand"><span data-i="langfuse-wordmark"></span><span class="x">× AIDE · Workshop 5</span></div>` +
+        `<div class="topbar"><div class="brand">${brand}</div>` +
         `<div class="crumb">${part} · <b>${s.dataset.title || title}</b></div>` +
         `<div class="kbd">${pad(i + 1)} / ${pad(total)}</div></div>`);
     }
     if (!s.querySelector('.footer')) {
       s.insertAdjacentHTML('beforeend',
-        `<div class="footer"><span>${title}</span><span>Orbisa · Helix · Langfuse — fictional company</span>` +
+        `<div class="footer"><span>${title}</span><span>${foot}</span>` +
         `<span class="keys"><span class="kbd">←</span><span class="kbd">→</span><span style="margin-left:6px">navigate</span>` +
         `<span class="kbd" style="margin-left:10px">O</span><span>overview</span></span></div>`);
     }
